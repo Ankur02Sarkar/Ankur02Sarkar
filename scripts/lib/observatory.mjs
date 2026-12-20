@@ -587,7 +587,7 @@ export function renderActivityMobile(data, themeName) {
     peakMarker = [
       circle(peakX, peakY - 1, 7.5, { fill: theme.paper }),
       circle(peakX, peakY - 1, 5.2, { fill: theme.vermilion }),
-      text(label, labelX, Math.max(chartTop - 13, peakY - 9), 14, {
+      text(label, labelX, Math.max(chartTop + 2, peakY - 8), 14, {
         style: "monoBold",
         fill: theme.ink,
         tracking: 0.7,
@@ -685,7 +685,7 @@ export function renderActivityMobile(data, themeName) {
 export function renderLanguagesMobile(data, themeName) {
   const theme = THEMES[themeName];
   const width = 720;
-  const height = 900;
+  const height = 920;
   const palette = LANGUAGE_PALETTE[themeName];
   const { codebase, allTime, lastYear } = data;
 
@@ -705,7 +705,7 @@ export function renderLanguagesMobile(data, themeName) {
 
   const rows = codebase.languages.slice(0, 5);
   const rowMarkup = rows.map((language, index) => {
-    const baseline = 194 + index * 54;
+    const baseline = 190 + index * 60;
     const fill = palette[index % palette.length];
     return [
       text(String(index + 1).padStart(2, "0"), 34, baseline - 4, 14, {
@@ -714,7 +714,7 @@ export function renderLanguagesMobile(data, themeName) {
         tracking: 0.7,
       }),
       circle(80, baseline - 14, 7, { fill }),
-      text(language.name, 100, baseline, 44, {
+      text(language.name, 100, baseline, 42, {
         style: "display",
         fill: theme.ink,
       }),
@@ -724,8 +724,8 @@ export function renderLanguagesMobile(data, themeName) {
         tracking: 0.2,
         anchor: "end",
       }),
-      rect(34, baseline + 16, 652, 1, { fill: theme.grid }),
-      rect(34, baseline + 15, Math.max(10, language.share * 652), 4, { fill, rx: 2 }),
+      rect(34, baseline + 18, 652, 1, { fill: theme.grid }),
+      rect(34, baseline + 17, Math.max(10, language.share * 652), 4, { fill, rx: 2 }),
     ].join("");
   });
 
@@ -764,37 +764,37 @@ export function renderLanguagesMobile(data, themeName) {
     `<g clip-path="url(#ribbon-clip)">${ribbonSegments.join("")}</g>`,
     `<rect x="${ribbonX + 0.75}" y="${ribbonY + 0.75}" width="${ribbonW - 1.5}" height="${ribbonH - 1.5}" rx="${ribbonH / 2}" fill="none" stroke="${theme.ink}" stroke-opacity="0.12" stroke-width="1.5"/>`,
     ...rowMarkup,
-    line(34, 454, 686, 454, { stroke: theme.line, "stroke-width": 1 }),
-    text("CODEBASE", 34, 488, 16.5, {
+    line(34, 470, 686, 470, { stroke: theme.line, "stroke-width": 1 }),
+    text("CODEBASE", 34, 504, 16.5, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.05,
     }),
-    text(formatNumber(codebase.repoCount), 30, 598, 112, {
+    text(formatNumber(codebase.repoCount), 30, 618, 112, {
       style: "display",
       fill: theme.ink,
     }),
-    circle(repoLabelX + 5, 530, 6, { fill: theme.vermilion }),
-    text("ORIGINAL", repoLabelX + 20, 537, 19, {
+    circle(repoLabelX + 5, 550, 6, { fill: theme.vermilion }),
+    text("ORIGINAL", repoLabelX + 20, 558, 19, {
       style: "monoBold",
       fill: theme.ink,
       tracking: 1.0,
     }),
-    text("PUBLIC REPOS", repoLabelX + 20, 561, 19, {
+    text("PUBLIC REPOS", repoLabelX + 20, 582, 19, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.0,
     }),
-    text("BUILT AND SHIPPED ON GITHUB", 34, 636, 16.5, {
+    text("BUILT AND SHIPPED ON GITHUB", 34, 652, 16.5, {
       style: "mono",
       fill: theme.muted,
       tracking: 0.95,
     }),
-    line(34, 660, 686, 660, { stroke: theme.line, "stroke-width": 1 }),
-    metric(34, 716, allTime.total, "ALL-TIME CONTRIBUTIONS"),
-    metric(382, 716, lastYear.commits, "COMMITS / 12 MO"),
-    metric(34, 800, lastYear.pullRequests, "PULL REQUESTS / 12 MO"),
-    metric(382, 800, allTime.activeYears, "ACTIVE YEARS"),
+    line(34, 676, 686, 676, { stroke: theme.line, "stroke-width": 1 }),
+    metric(34, 732, allTime.total, "ALL-TIME CONTRIBUTIONS"),
+    metric(382, 732, lastYear.commits, "COMMITS / 12 MO"),
+    metric(34, 814, lastYear.pullRequests, "PULL REQUESTS / 12 MO"),
+    metric(382, 814, allTime.activeYears, "ACTIVE YEARS"),
   ].join("\n  ");
 
   const lead = rows[0];
