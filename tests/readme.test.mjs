@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { assertSelfContainedSvg } from "../scripts/lib/assets.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+const assetsDir = path.join(root, "assets");
+
+function attrs(tag) {
+  const result = {};
+  for (const match of tag.matchAll(/([a-zA-Z-]+)="([^"]*)"/g)) {
+    result[match[1]] = match[2];
+  }
+  return result;
+}
+
+test("every README image is local, themed and backed by a validated SVG", () => {
+  const pictures = [...readme.matchAll(/<picture>([\s\S]*?)<\/picture>/g)].map((match) => match[1]);
+  assert.equal(pictures.length, 6, "hero, three project plates and two Observatory plates");
+
+  const referenced = new Set();
+  for (const [index, picture] of pictures.entries()) {
+    const sources = [...picture.matchAll(/<source\b[^>]*>/g)].map((match) => attrs(match[0]));
+    const images = [...picture.matchAll(/<img\b[^>]*>/g)].map((match) => attrs(match[0]));
+    assert.equal(sources.length, 2, `picture ${index + 1} needs light and dark sources`);
+    assert.equal(images.length, 1, `picture ${index + 1} needs one fallback image`);
+    assert.equal(sources[0].media, "(prefers-color-scheme: dark)");
+    assert.equal(sources[1].media, "(prefers-color-scheme: light)");
+    assert.match(images[0].alt, /[A-Za-z]{4}/, "image needs meaningful alt text");
+
+    for (const file of [sources[0].srcset, sources[1].srcset, images[0].src]) {
+      assert.match(file, /^assets\/[a-z0-9-]+\.svg$/);
+      assert.ok(fs.existsSync(path.join(root, file)), `${file} is missing`);
+      referenced.add(file);
+    }
+  }
+
+  const filesOnDisk = fs
+    .readdirSync(assetsDir)
+    .filter((name) => name.endsWith(".svg"))
+    .map((name) => `assets/${name}`)
+    .sort();
+  assert.deepEqual([...referenced].sort(), filesOnDisk, "no orphaned or missing assets");
+
+  let totalBytes = 0;
+  for (const file of filesOnDisk) {
+    const content = fs.readFileSync(path.join(root, file), "utf8");
+    const bytes = Buffer.byteLength(content);
+    totalBytes += bytes;
+    assertSelfContainedSvg(file, content);
+    assert.ok(bytes < 400_000, `${file} exceeds the 400 KB budget (${bytes})`);
+  }
+  assert.ok(totalBytes < 2 * 1024 * 1024, `total SVG payload is ${totalBytes} bytes`);
+});
+
+test("README uses no third-party image cards", () => {
+  const imageTags = [...readme.matchAll(/<(?:img|source)\b[^>]*>/g)].map((match) => match[0]);
+  for (const tag of imageTags) {
+    assert.doesNotMatch(tag, /(?:src|srcset)="https?:\/\//, `remote image found: ${tag}`);
+  }
+  for (const legacyHost of [
+    "shields.io",
+    "komarev.com",
+    "gitstats.ankur.codes",
+    "streak-stats.demolab.com",
+    "github-readme-activity-graph",
+    "github-readme-stats",
+    "github-profile-trophy",
+  ]) {
+    assert.ok(!readme.includes(legacyHost), `README still references ${legacyHost}`);
+  }
+});
+
+test("README local links resolve inside the repository", () => {
+  const localLinks = [...readme.matchAll(/(?:href="|src="|srcset="|\]\()(?!https?:|mailto:|#)([^")\s]+)/g)].map(
+    (match) => match[1],
+  );
+  assert.ok(localLinks.length >= 18);
+  for (const link of localLinks) {
+    if (/^<|^\{/.test(link)) continue;
+    const target = path.join(root, decodeURIComponent(link));
+    assert.ok(fs.existsSync(target), `README local link target is missing: ${link}`);
+  }
+});

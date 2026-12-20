@@ -329,14 +329,14 @@ export async function fetchObservatoryData({ login = "Ankur02Sarkar", token, now
     { login },
   );
 
+  // Use the single all-time history query as the day-level source of truth.
+  // Merging it with the rolling 12-month collection double-counts contributions
+  // that GitHub attributes to an adjacent UTC day in differently bounded queries.
   const allTimeDays = new Map();
   for (const year of years) {
     for (const day of parseCalendar(history.user[`y${year}`])) {
-      allTimeDays.set(day.date, Math.max(allTimeDays.get(day.date) ?? 0, day.count));
+      allTimeDays.set(day.date, day.count);
     }
-  }
-  for (const day of parseCalendar(user.contributionsCollection)) {
-    allTimeDays.set(day.date, Math.max(allTimeDays.get(day.date) ?? 0, day.count));
   }
 
   const languagesByBytes = new Map();

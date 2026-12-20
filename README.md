@@ -81,7 +81,7 @@ A working stack for taking AI products from idea to production.
 | **Frontend** | React · Next.js · React Native · Vue.js · Tailwind CSS · shadcn/ui · Bootstrap |
 | **Backend & data** | Node.js · Express.js · FastAPI · REST APIs · MongoDB · SQL · Firebase |
 | **Cloud & product** | AWS deployment pipelines · Stripe · Clerk · Liveblocks · Convex · Cloudinary |
-| **Craft & systems** | Git · Figma · Chromium extensions (Plasmo, WXT, Vite) · PWAs · real-time collaboration |
+| **Craft & systems** | Git · Figma · Chromium extensions (Plasmo, WXT, Vite, Vanilla JS) · PWAs · real-time collaboration |
 
 ---
 
