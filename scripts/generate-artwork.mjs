@@ -2,6 +2,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { assertSelfContainedSvg, writeAssetsAtomically } from "./lib/assets.mjs";
+import { renderContact, renderContactMobile } from "./lib/contact.mjs";
 import { renderHero, renderHeroMobile } from "./lib/hero.mjs";
 import { FLAGSHIP_PROJECTS, renderProjectPlate, renderProjectPlateMobile } from "./lib/projects.mjs";
 import {
@@ -40,6 +41,10 @@ export function buildArtworkAssets() {
   files["record-foundation-dark.svg"] = renderFoundation("dark");
   files["record-foundation-mobile-light.svg"] = renderFoundationMobile("light");
   files["record-foundation-mobile-dark.svg"] = renderFoundationMobile("dark");
+  files["contact-light.svg"] = renderContact("light");
+  files["contact-dark.svg"] = renderContact("dark");
+  files["contact-mobile-light.svg"] = renderContactMobile("light");
+  files["contact-mobile-dark.svg"] = renderContactMobile("dark");
   return files;
 }
 

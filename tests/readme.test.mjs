@@ -19,7 +19,7 @@ function attrs(tag) {
 
 test("every README image is local, themed and backed by a validated SVG", () => {
   const pictures = [...readme.matchAll(/<picture>([\s\S]*?)<\/picture>/g)].map((match) => match[1]);
-  assert.equal(pictures.length, 9, "hero, work, Observatory, Stack and Track Record plates");
+  assert.equal(pictures.length, 10, "hero, work, Observatory, Stack, Track Record and Contact plates");
 
   const referenced = new Set();
   for (const [index, picture] of pictures.entries()) {
@@ -81,6 +81,23 @@ test("README uses no third-party image cards", () => {
   ]) {
     assert.ok(!readme.includes(legacyHost), `README still references ${legacyHost}`);
   }
+});
+
+test("README stays free of meta commentary and filler", () => {
+  const slop = [
+    "Self-hosted data artwork",
+    "View the pipeline",
+    "How I work",
+    "Intelligence that earns its place",
+    "Three products in production",
+    "A working stack for taking AI products",
+    "Have an ambitious idea",
+    "| --- | --- |",
+  ];
+  for (const phrase of slop) {
+    assert.ok(!readme.includes(phrase), `README still contains filler: ${phrase}`);
+  }
+  assert.match(readme, /<a href="mailto:ankur02sarkar@gmail\.com"><picture>/);
 });
 
 test("README local links resolve inside the repository", () => {

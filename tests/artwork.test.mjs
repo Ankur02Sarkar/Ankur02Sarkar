@@ -6,6 +6,10 @@ import { assertSelfContainedSvg } from "../scripts/lib/assets.mjs";
 test("hero and project artwork ship as self-contained desktop and mobile SVGs", () => {
   const files = buildArtworkAssets();
   assert.deepEqual(Object.keys(files).sort(), [
+    "contact-dark.svg",
+    "contact-light.svg",
+    "contact-mobile-dark.svg",
+    "contact-mobile-light.svg",
     "hero-dark.svg",
     "hero-light.svg",
     "hero-mobile-dark.svg",
@@ -40,7 +44,7 @@ test("hero and project artwork ship as self-contained desktop and mobile SVGs", 
     assertSelfContainedSvg(name, content);
     assert.match(
       content,
-      /@media \(prefers-reduced-motion: reduce\)|viewBox="0 0 720 (662|760|1090|1232)"|viewBox="0 0 1120 (318|420|664|852)"/,
+      /@media \(prefers-reduced-motion: reduce\)|viewBox="0 0 720 (604|662|760|1090|1232)"|viewBox="0 0 1120 (318|420|530|664|852)"/,
     );
     assert.doesNotMatch(content, /opacity:\s*0[;}\s]/, "content must never depend on animation to become visible");
     assert.ok(content.length < 500_000, `${name} should stay lightweight`);

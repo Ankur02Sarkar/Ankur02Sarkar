@@ -100,10 +100,16 @@
 
 ---
 
-## Let's build something
+## Contact
 
-Have an ambitious idea that needs an engineer who can move from model to interface to infrastructure? I'm open to collaborating on AI products, full-stack applications, and developer-focused tools.
+<p><a href="mailto:ankur02sarkar@gmail.com"><picture>
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/contact-mobile-dark.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/contact-mobile-light.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: dark)" srcset="assets/contact-dark.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: light)" srcset="assets/contact-light.svg">
+  <img src="assets/contact-light.svg" alt="Contact Ankur Sarkar — let's build something. Email ankur02sarkar@gmail.com. Open to collaboration on AI products, full-stack applications, and developer tools. Based in Bengaluru, India." width="100%">
+</picture></a></p>
 
 <p align="center">
-  <a href="mailto:ankur02sarkar@gmail.com"><strong>START A CONVERSATION&nbsp;↗</strong></a>&nbsp;· <a href="https://www.ankur.codes/en"><strong>PORTFOLIO&nbsp;↗</strong></a>&nbsp;· <a href="https://linkedin.com/in/ankur-sarkar"><strong>LINKEDIN&nbsp;↗</strong></a>&nbsp;· <a href="https://x.com/ankurships"><strong>X&nbsp;↗</strong></a>&nbsp;· <a href="https://github.com/Ankur02Sarkar?tab=repositories"><strong>GITHUB&nbsp;↗</strong></a>
+  <a href="https://www.ankur.codes/en"><strong>PORTFOLIO&nbsp;↗</strong></a>&nbsp;· <a href="https://linkedin.com/in/ankur-sarkar"><strong>LINKEDIN&nbsp;↗</strong></a>&nbsp;· <a href="https://x.com/ankurships"><strong>X&nbsp;↗</strong></a>&nbsp;· <a href="https://github.com/Ankur02Sarkar?tab=repositories"><strong>GITHUB&nbsp;↗</strong></a>
 </p>

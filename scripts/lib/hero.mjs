@@ -8,7 +8,7 @@ import {
   text,
 } from "./design.mjs";
 
-const HERO_CSS = `
+export const HERO_CSS = `
   .hero-spin { animation: heroSpin 46s linear infinite; transform-origin: 0 0; }
   .hero-spin-fast { animation: heroSpin 26s linear infinite; transform-origin: 0 0; }
   .hero-spin-reverse { animation: heroSpin 34s linear infinite reverse; transform-origin: 0 0; }
@@ -35,7 +35,7 @@ const HERO_CSS = `
   }
 `;
 
-function renderDial(theme, cx, cy, radius) {
+export function renderDial(theme, cx, cy, radius) {
   const unit = radius / 108;
   const ticks = [];
   for (let index = 0; index < 72; index += 1) {
