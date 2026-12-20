@@ -127,28 +127,28 @@ function plateHeader(theme, width, { mobile }) {
   const left = mobile ? 34 : 44;
   const right = width - left;
   const wordWidth = measureText("STACK", "monoBold", mobile ? 15 : 14, 1.6);
-  const footerY = mobile ? 1188 : 626;
-  const baselineY = mobile ? 1212 : 648;
+  const footerY = mobile ? 1356 : 704;
+  const baselineY = mobile ? 1380 : 728;
   return {
     header: [
-      text("STACK", left, mobile ? 44 : 43, mobile ? 15 : 14, {
+      text("STACK", left, 46, mobile ? 15 : 14, {
         style: "monoBold",
         fill: theme.cobalt,
         tracking: 1.6,
       }),
-      text("/ TOOLKIT", left + wordWidth + 13, mobile ? 44 : 43, mobile ? 13.5 : 13.5, {
+      text("/ TOOLKIT", left + wordWidth + 13, 46, 13.5, {
         style: "mono",
         fill: theme.ink,
         tracking: 1.2,
         opacity: 0.82,
       }),
-      text("06 LAYERS  /  END TO END", right, mobile ? 44 : 43, mobile ? 12.5 : 12.5, {
+      text("06 LAYERS  /  END TO END", right, 46, 12.5, {
         style: "mono",
         fill: theme.muted,
         tracking: 1.05,
         anchor: "end",
       }),
-      line(left, mobile ? 62 : 60, right, mobile ? 62 : 60, { stroke: theme.line, "stroke-width": 1 }),
+      line(left, 68, right, 68, { stroke: theme.line, "stroke-width": 1 }),
       line(left, footerY, right, footerY, { stroke: theme.line, "stroke-width": 1 }),
       text("ANKUR SARKAR  /  TOOLKIT", left, baselineY, 13, {
         style: "mono",
@@ -167,11 +167,11 @@ function plateHeader(theme, width, { mobile }) {
 
 function tile(theme, layer, x, y, width, height, { mobile }) {
   const accent = theme[layer.accent];
-  const pad = 22;
-  const titleSize = mobile ? 42 : 40;
-  const toolsSize = mobile ? 19 : 15.5;
-  const lineHeight = mobile ? 24.5 : 22;
-  const firstToolY = y + (mobile ? 106 : 105);
+  const pad = 26;
+  const titleSize = mobile ? 44 : 40;
+  const toolsSize = mobile ? 19.5 : 15.5;
+  const lineHeight = mobile ? 26 : 23;
+  const firstToolY = y + (mobile ? 124 : 126);
 
   return [
     rect(x, y, width, height, { rx: 16, fill: theme.paperRaised }),
@@ -181,14 +181,14 @@ function tile(theme, layer, x, y, width, height, { mobile }) {
       stroke: theme.line,
       "stroke-width": 1.5,
     }),
-    rect(x + pad, y + 22, 24, 5, { rx: 2.5, fill: accent }),
-    text(layer.index, x + pad + 34, y + 31, mobile ? 14 : 13, {
+    rect(x + pad, y + 24, 24, 5, { rx: 2.5, fill: accent }),
+    text(layer.index, x + pad + 34, y + 34, mobile ? 14 : 13, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.1,
     }),
-    `<g transform="translate(0 0)">${renderGlyph(layer.glyph, theme, accent, x + width - 48, y + 40)}</g>`,
-    text(layer.name, x + pad - 2, y + (mobile ? 78 : 78), titleSize, {
+    `<g transform="translate(0 0)">${renderGlyph(layer.glyph, theme, accent, x + width - 54, y + 44)}</g>`,
+    text(layer.name, x + pad - 2, y + (mobile ? 88 : 92), titleSize, {
       style: "display",
       fill: theme.ink,
     }),
@@ -207,13 +207,12 @@ function tile(theme, layer, x, y, width, height, { mobile }) {
 export function renderStack(themeName) {
   const theme = THEMES[themeName];
   const width = 1120;
-  const height = 664;
-  const left = 44;
+  const height = 748;
   const { header } = plateHeader(theme, width, { mobile: false });
-  const tileWidth = 512;
-  const tileHeight = 164;
-  const columns = [34, 574];
-  const rowsY = [78, 258, 438];
+  const tileWidth = 508;
+  const tileHeight = 184;
+  const columns = [38, 574];
+  const rowsY = [88, 290, 492];
 
   const tiles = STACK_LAYERS.map((layer, index) =>
     tile(theme, layer, columns[index % 2], rowsY[Math.floor(index / 2)], tileWidth, tileHeight, {
@@ -247,12 +246,12 @@ export function renderStack(themeName) {
 export function renderStackMobile(themeName) {
   const theme = THEMES[themeName];
   const width = 720;
-  const height = 1232;
+  const height = 1400;
   const { header } = plateHeader(theme, width, { mobile: true });
   const tileWidth = 652;
-  const tileHeight = 168;
-  const gap = 16;
-  const firstY = 78;
+  const tileHeight = 190;
+  const gap = 20;
+  const firstY = 88;
 
   const tiles = STACK_LAYERS.map((layer, index) =>
     tile(theme, layer, 34, firstY + index * (tileHeight + gap), tileWidth, tileHeight, {

@@ -38,12 +38,12 @@ function contactDescription() {
 export function renderContact(themeName) {
   const theme = THEMES[themeName];
   const width = 1120;
-  const height = 530;
+  const height = 556;
   const left = 44;
   const right = width - left;
   const emailWidth = measureText(EMAIL, "monoBold", 27, 0.2);
   const emailX = 42;
-  const emailY = 444;
+  const emailY = 462;
   const arrowCx = emailX + emailWidth + 26;
 
   const body = [
@@ -55,40 +55,40 @@ export function renderContact(themeName) {
       "stroke-width": 1.5,
     }),
 
-    text("CONTACT", left, 43, 14, {
+    text("CONTACT", left, 46, 14, {
       style: "monoBold",
       fill: theme.cobalt,
       tracking: 1.6,
     }),
-    text("/ LET'S TALK", left + measureText("CONTACT", "monoBold", 14, 1.6) + 13, 43, 13.5, {
+    text("/ LET'S TALK", left + measureText("CONTACT", "monoBold", 14, 1.6) + 13, 46, 13.5, {
       style: "mono",
       fill: theme.ink,
       tracking: 1.2,
       opacity: 0.82,
     }),
-    text("BENGALURU, INDIA  ·  IST (UTC+05:30)", right, 43, 12.5, {
+    text("BENGALURU, INDIA  ·  IST (UTC+05:30)", right, 46, 12.5, {
       style: "mono",
       fill: theme.muted,
       tracking: 1.05,
       anchor: "end",
     }),
-    line(left, 60, right, 60, { stroke: theme.line, "stroke-width": 1 }),
+    line(left, 64, right, 64, { stroke: theme.line, "stroke-width": 1 }),
 
-    text("LET'S BUILD", 32, 204, 134, {
+    text("LET'S BUILD", 32, 210, 134, {
       style: "display",
       fill: theme.ink,
     }),
-    text("something.", 34, 334, 142, {
+    text("something.", 34, 344, 142, {
       style: "serifItalic",
       fill: theme.vermilion,
     }),
-    sparkle(718, 154, 10, theme.cobalt),
-    sparkle(744, 180, 5, theme.vermilion),
-    renderDial(theme, 930, 196, 94),
+    sparkle(720, 166, 10, theme.cobalt),
+    sparkle(746, 192, 5, theme.vermilion),
+    renderDial(theme, 930, 204, 94),
 
-    line(left, 384, right, 384, { stroke: theme.line, "stroke-width": 1 }),
+    line(left, 398, right, 398, { stroke: theme.line, "stroke-width": 1 }),
 
-    text("EMAIL", left, 408, 12, {
+    text("EMAIL", left, 424, 12, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.15,
@@ -101,30 +101,30 @@ export function renderContact(themeName) {
     rect(emailX, emailY + 12, emailWidth, 3, { rx: 1.5, fill: theme.cobalt }),
     arrowButton(theme, arrowCx, emailY - 9, 15),
 
-    text("OPEN TO", right, 408, 12, {
+    text("OPEN TO", right, 424, 12, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.15,
       anchor: "end",
     }),
-    text("AI products · Full-stack applications", right, 434, 25, {
+    text("AI products · Full-stack applications", right, 450, 25, {
       style: "serif",
       fill: theme.ink,
       anchor: "end",
     }),
-    text("Developer tools", right, 462, 25, {
+    text("Developer tools", right, 478, 25, {
       style: "serif",
       fill: theme.ink,
       anchor: "end",
     }),
 
-    line(left, 490, right, 490, { stroke: theme.line, "stroke-width": 1 }),
-    text("ANKUR SARKAR  /  CONTACT", left, 514, 13, {
+    line(left, 510, right, 510, { stroke: theme.line, "stroke-width": 1 }),
+    text("ANKUR SARKAR  /  CONTACT", left, 536, 13, {
       style: "mono",
       fill: theme.muted,
       tracking: 1.0,
     }),
-    text("ANKUR.CODES / 2026", right, 514, 13, {
+    text("ANKUR.CODES / 2026", right, 536, 13, {
       style: "mono",
       fill: theme.muted,
       tracking: 0.95,
@@ -147,12 +147,12 @@ export function renderContact(themeName) {
 export function renderContactMobile(themeName) {
   const theme = THEMES[themeName];
   const width = 720;
-  const height = 604;
+  const height = 632;
   const left = 34;
   const right = width - left;
   const emailWidth = measureText(EMAIL, "monoBold", 27, 0.2);
   const emailX = 32;
-  const emailY = 408;
+  const emailY = 428;
   const arrowCx = emailX + emailWidth + 24;
 
   const body = [
@@ -164,38 +164,38 @@ export function renderContactMobile(themeName) {
       "stroke-width": 1.5,
     }),
 
-    text("CONTACT", left, 44, 15, {
+    text("CONTACT", left, 46, 15, {
       style: "monoBold",
       fill: theme.cobalt,
       tracking: 1.5,
     }),
-    text("/ LET'S TALK", left + measureText("CONTACT", "monoBold", 15, 1.5) + 13, 44, 13.5, {
+    text("/ LET'S TALK", left + measureText("CONTACT", "monoBold", 15, 1.5) + 13, 46, 13.5, {
       style: "mono",
       fill: theme.ink,
       tracking: 1.1,
       opacity: 0.82,
     }),
-    text("BENGALURU, IN", right, 44, 12.5, {
+    text("BENGALURU, IN", right, 46, 12.5, {
       style: "mono",
       fill: theme.muted,
       tracking: 1.0,
       anchor: "end",
     }),
-    line(left, 62, right, 62, { stroke: theme.line, "stroke-width": 1 }),
+    line(left, 66, right, 66, { stroke: theme.line, "stroke-width": 1 }),
 
-    text("LET'S BUILD", 26, 178, 108, {
+    text("LET'S BUILD", 26, 186, 108, {
       style: "display",
       fill: theme.ink,
     }),
-    text("something.", 28, 292, 124, {
+    text("something.", 28, 304, 124, {
       style: "serifItalic",
       fill: theme.vermilion,
     }),
-    renderDial(theme, 624, 184, 64),
+    renderDial(theme, 624, 192, 64),
 
-    line(left, 344, right, 344, { stroke: theme.line, "stroke-width": 1 }),
+    line(left, 360, right, 360, { stroke: theme.line, "stroke-width": 1 }),
 
-    text("EMAIL", left, 372, 14, {
+    text("EMAIL", left, 390, 14, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.1,
@@ -208,27 +208,27 @@ export function renderContactMobile(themeName) {
     rect(emailX, emailY + 12, emailWidth, 3, { rx: 1.5, fill: theme.cobalt }),
     arrowButton(theme, arrowCx, emailY - 9, 15),
 
-    text("OPEN TO", left, 460, 14, {
+    text("OPEN TO", left, 482, 14, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.1,
     }),
-    text("AI products · Full-stack applications", left, 488, 26, {
+    text("AI products · Full-stack applications", left, 512, 26, {
       style: "serif",
       fill: theme.ink,
     }),
-    text("Developer tools", left, 518, 26, {
+    text("Developer tools", left, 544, 26, {
       style: "serif",
       fill: theme.ink,
     }),
 
-    line(left, 556, right, 556, { stroke: theme.line, "stroke-width": 1 }),
-    text("ANKUR SARKAR  /  CONTACT", left, 580, 13, {
+    line(left, 584, right, 584, { stroke: theme.line, "stroke-width": 1 }),
+    text("ANKUR SARKAR  /  CONTACT", left, 608, 13, {
       style: "mono",
       fill: theme.muted,
       tracking: 1.0,
     }),
-    text("ANKUR.CODES / 2026", right, 580, 13, {
+    text("ANKUR.CODES / 2026", right, 608, 13, {
       style: "mono",
       fill: theme.muted,
       tracking: 0.95,

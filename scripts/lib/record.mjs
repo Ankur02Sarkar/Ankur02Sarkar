@@ -96,10 +96,10 @@ function frame(theme, width, height, { mobile, index, title, meta, footerLeft, f
   const right = width - left;
   const word = "TRACK RECORD";
   const wordWidth = measureText(word, "monoBold", mobile ? 15 : 14, 1.5);
-  const headerY = mobile ? 44 : 43;
-  const dividerY = mobile ? 62 : 60;
-  const footerLineY = height - (mobile ? 48 : 40);
-  const footerTextY = height - (mobile ? 19 : 16);
+  const headerY = mobile ? 46 : 44;
+  const dividerY = mobile ? 66 : 64;
+  const footerLineY = height - (mobile ? 54 : 46);
+  const footerTextY = height - (mobile ? 24 : 20);
   return [
     rect(0, 0, width, height, { fill: theme.paper }),
     rect(0.75, 0.75, width - 1.5, height - 1.5, {
@@ -156,10 +156,10 @@ function experienceDescription() {
 export function renderExperience(themeName) {
   const theme = THEMES[themeName];
   const width = 1120;
-  const height = 852;
+  const height = 1030;
   const left = 44;
-  const bandTop = 78;
-  const bandStep = 238;
+  const bandTop = 100;
+  const bandStep = 294;
   const bands = [];
 
   EXPERIENCE_ROLES.forEach((role, roleIndex) => {
@@ -169,27 +169,27 @@ export function renderExperience(themeName) {
     const companyX = left + titleWidth + 16;
 
     bands.push(
-      text(role.index, left, top + 20, 14, {
+      text(role.index, left, top + 18, 14, {
         style: "monoBold",
         fill: accent,
         tracking: 1.3,
       }),
-      text(role.dates, width - left, top + 20, 13, {
+      text(role.dates, width - left, top + 18, 13, {
         style: "mono",
         fill: theme.muted,
         tracking: 1.1,
         anchor: "end",
       }),
-      text(role.title, left - 2, top + 78, 52, {
+      text(role.title, left - 2, top + 84, 52, {
         style: "display",
         fill: theme.ink,
       }),
-      text(role.company, companyX, top + 76, 34, {
+      text(role.company, companyX, top + 82, 34, {
         style: "serifItalic",
         fill: accent,
       }),
       ...role.summary.map((summaryLine, index) =>
-        text(summaryLine, left, top + 113 + index * 29, 25, {
+        text(summaryLine, left, top + 124 + index * 34, 25, {
           style: "serifItalic",
           fill: theme.ink,
         }),
@@ -200,21 +200,21 @@ export function renderExperience(themeName) {
     role.metrics.forEach((metric, metricIndex) => {
       const x = columnXs[metricIndex];
       bands.push(
-        text(metric.value, x - 2, top + 202, 58, {
+        text(metric.value, x - 2, top + 236, 58, {
           style: "display",
           fill: theme.ink,
         }),
-        text(metric.label, x, top + 222, 12.5, {
+        text(metric.label, x, top + 260, 13, {
           style: "monoBold",
           fill: theme.muted,
-          tracking: 1.05,
+          tracking: 0.95,
         }),
       );
     });
 
     if (roleIndex < EXPERIENCE_ROLES.length - 1) {
       bands.push(
-        line(left, top + bandStep - 3, width - left, top + bandStep - 3, {
+        line(left, top + 284, width - left, top + 284, {
           stroke: theme.line,
           "stroke-width": 1,
         }),
@@ -248,16 +248,16 @@ export function renderExperience(themeName) {
 export function renderExperienceMobile(themeName) {
   const theme = THEMES[themeName];
   const width = 720;
-  const height = 1090;
+  const height = 1240;
   const left = 34;
   const right = width - left;
   const blocks = [];
-  let top = 82;
+  let top = 96;
 
   EXPERIENCE_ROLES.forEach((role, roleIndex) => {
     const accent = theme[role.accent];
     const rows = Math.ceil(role.metrics.length / 2);
-    const blockHeight = 268 + (rows - 1) * 80;
+    const blockHeight = 306 + (rows - 1) * 82;
 
     blocks.push(
       text(role.index, left, top + 18, 15, {
@@ -271,16 +271,16 @@ export function renderExperienceMobile(themeName) {
         tracking: 0.95,
         anchor: "end",
       }),
-      text(role.title, left - 2, top + 68, 46, {
+      text(role.title, left - 2, top + 76, 46, {
         style: "display",
         fill: theme.ink,
       }),
-      text(role.company, left, top + 101, 30, {
+      text(role.company, left, top + 112, 30, {
         style: "serifItalic",
         fill: accent,
       }),
       ...role.summary.map((summaryLine, index) =>
-        text(summaryLine, left, top + 139 + index * 32, 26, {
+        text(summaryLine, left, top + 154 + index * 35, 26, {
           style: "serifItalic",
           fill: theme.ink,
         }),
@@ -291,13 +291,13 @@ export function renderExperienceMobile(themeName) {
       const col = metricIndex % 2;
       const row = Math.floor(metricIndex / 2);
       const x = col === 0 ? 34 : 386;
-      const valueY = top + 232 + row * 80;
+      const valueY = top + 258 + row * 82;
       blocks.push(
         text(metric.value, x - 2, valueY, 54, {
           style: "display",
           fill: theme.ink,
         }),
-        text(metric.label, x, valueY + 22, 15, {
+        text(metric.label, x, valueY + 24, 15, {
           style: "monoBold",
           fill: theme.muted,
           tracking: 0.55,
@@ -308,9 +308,9 @@ export function renderExperienceMobile(themeName) {
     top += blockHeight;
     if (roleIndex < EXPERIENCE_ROLES.length - 1) {
       blocks.push(
-        line(left, top - 2, right, top - 2, { stroke: theme.line, "stroke-width": 1 }),
+        line(left, top, right, top, { stroke: theme.line, "stroke-width": 1 }),
       );
-      top += 24;
+      top += 28;
     }
   });
 
@@ -346,7 +346,7 @@ function foundationDescription() {
 export function renderFoundation(themeName) {
   const theme = THEMES[themeName];
   const width = 1120;
-  const height = 420;
+  const height = 496;
   const left = 44;
   const right = width - left;
   const dividerX = 624;
@@ -356,28 +356,28 @@ export function renderFoundation(themeName) {
   const cgpaLabelX = 42 + cgpaWidth + 20;
 
   const awardRows = [];
-  const rowStarts = [126, 214, 302];
+  const rowStarts = [148, 252, 356];
   AWARDS.forEach((award, index) => {
     const y = rowStarts[index];
     const accent = theme[award.accent];
     awardRows.push(
       sparkle(awardX + 9, y + 10, 9, accent),
-      text(award.title, awardTitleX, y + 20, 30, {
+      text(award.title, awardTitleX, y + 22, 30, {
         style: "display",
         fill: theme.ink,
       }),
-      text(award.tag, right, y + 18, 14, {
+      text(award.tag, right, y + 50, 13, {
         style: "monoBold",
         fill: accent,
-        tracking: 1.2,
+        tracking: 1.0,
         anchor: "end",
       }),
-      text(award.detail, awardTitleX, y + 48, 24, {
+      text(award.detail, awardTitleX, y + 52, 22.5, {
         style: "serif",
         fill: theme.muted,
       }),
       ...(index < AWARDS.length - 1
-        ? [line(awardTitleX, y + 68, right, y + 68, { stroke: theme.line, "stroke-width": 1 })]
+        ? [line(awardTitleX, y + 80, right, y + 80, { stroke: theme.line, "stroke-width": 1 })]
         : []),
     );
   });
@@ -391,45 +391,45 @@ export function renderFoundation(themeName) {
       footerLeft: "ANKUR SARKAR  /  TRACK RECORD",
       footerRight: "ENGINEERING  ·  BUILDING  ·  COMMUNITY",
     }),
-    line(dividerX, 84, dividerX, 352, { stroke: theme.line, "stroke-width": 1 }),
+    line(dividerX, 92, dividerX, 422, { stroke: theme.line, "stroke-width": 1 }),
 
-    text("EDUCATION", left, 94, 13.5, {
+    text("EDUCATION", left, 104, 13.5, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.2,
     }),
     ...EDUCATION.degreeLines.map((degreeLine, index) =>
-      text(degreeLine, left - 2, 148 + index * 45, 44, {
+      text(degreeLine, left - 2, 164 + index * 50, 44, {
         style: "display",
         fill: theme.ink,
       }),
     ),
-    text(EDUCATION.school, left, 234, 27, {
+    text(EDUCATION.school, left, 258, 27, {
       style: "serif",
       fill: theme.ink,
       opacity: 0.86,
     }),
-    text(EDUCATION.dates, left, 263, 14.5, {
+    text(EDUCATION.dates, left, 292, 14.5, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.1,
     }),
-    text(EDUCATION.cgpa, 40, 352, 92, {
+    text(EDUCATION.cgpa, 40, 408, 92, {
       style: "display",
       fill: theme.vermilion,
     }),
-    text("CGPA", cgpaLabelX, 328, 15, {
+    text("CGPA", cgpaLabelX, 380, 15, {
       style: "monoBold",
       fill: theme.ink,
       tracking: 1.15,
     }),
-    text("/ 10", cgpaLabelX, 350, 14, {
+    text("/ 10", cgpaLabelX, 404, 14, {
       style: "mono",
       fill: theme.muted,
       tracking: 0.8,
     }),
 
-    text("AWARDS & LEADERSHIP", awardX, 94, 13.5, {
+    text("AWARDS & LEADERSHIP", awardX, 104, 13.5, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.2,
@@ -451,14 +451,14 @@ export function renderFoundation(themeName) {
 export function renderFoundationMobile(themeName) {
   const theme = THEMES[themeName];
   const width = 720;
-  const height = 760;
+  const height = 860;
   const left = 34;
   const right = width - left;
   const cgpaWidth = measureText(EDUCATION.cgpa, "display", 92);
   const cgpaLabelX = 30 + cgpaWidth + 18;
   const awardTitleX = 66;
   const rows = [];
-  const rowStarts = [430, 522, 614];
+  const rowStarts = [496, 598, 700];
 
   AWARDS.forEach((award, index) => {
     const y = rowStarts[index];
@@ -469,18 +469,18 @@ export function renderFoundationMobile(themeName) {
         style: "display",
         fill: theme.ink,
       }),
-      text(award.tag, right, y + 20, 15, {
+      text(award.tag, right, y + 50, 14.5, {
         style: "monoBold",
         fill: accent,
-        tracking: 1.0,
+        tracking: 1.1,
         anchor: "end",
       }),
-      text(award.detail, awardTitleX, y + 50, 25, {
+      text(award.detail, awardTitleX, y + 52, 25, {
         style: "serif",
         fill: theme.muted,
       }),
       ...(index < AWARDS.length - 1
-        ? [line(left, y + 68, right, y + 68, { stroke: theme.line, "stroke-width": 1 })]
+        ? [line(left, y + 80, right, y + 80, { stroke: theme.line, "stroke-width": 1 })]
         : []),
     );
   });
@@ -495,44 +495,44 @@ export function renderFoundationMobile(themeName) {
       footerRight: "ENGINEERING  ·  BUILDING  ·  COMMUNITY",
     }),
 
-    text("EDUCATION", left, 98, 15, {
+    text("EDUCATION", left, 100, 15, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.1,
     }),
     ...EDUCATION.degreeLines.map((degreeLine, index) =>
-      text(degreeLine, left - 2, 146 + index * 42, 42, {
+      text(degreeLine, left - 2, 158 + index * 46, 42, {
         style: "display",
         fill: theme.ink,
       }),
     ),
-    text(EDUCATION.school, left, 226, 26, {
+    text(EDUCATION.school, left, 248, 26, {
       style: "serif",
       fill: theme.ink,
       opacity: 0.86,
     }),
-    text(EDUCATION.dates, left, 256, 15, {
+    text(EDUCATION.dates, left, 280, 15, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 0.95,
     }),
-    text(EDUCATION.cgpa, 28, 350, 92, {
+    text(EDUCATION.cgpa, 28, 382, 92, {
       style: "display",
       fill: theme.vermilion,
     }),
-    text("CGPA", cgpaLabelX, 322, 16, {
+    text("CGPA", cgpaLabelX, 352, 16, {
       style: "monoBold",
       fill: theme.ink,
       tracking: 1.1,
     }),
-    text("/ 10", cgpaLabelX, 346, 15, {
+    text("/ 10", cgpaLabelX, 376, 15, {
       style: "mono",
       fill: theme.muted,
       tracking: 0.8,
     }),
 
-    line(left, 376, right, 376, { stroke: theme.line, "stroke-width": 1 }),
-    text("AWARDS & LEADERSHIP", left, 412, 15, {
+    line(left, 414, right, 414, { stroke: theme.line, "stroke-width": 1 }),
+    text("AWARDS & LEADERSHIP", left, 452, 15, {
       style: "monoBold",
       fill: theme.muted,
       tracking: 1.1,
