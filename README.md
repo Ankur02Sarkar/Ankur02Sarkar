@@ -1,97 +1,22 @@
-<div align="center">
-  <h1>Ankur Sarkar</h1>
-  <p><strong>AI Engineer • Full-Stack Developer • Product-Focused Builder</strong></p>
-  <p>
-    I build AI-powered products, scalable web applications, and polished user experiences
-    with a strong focus on performance, reliability, and product impact.
-  </p>
-  <p>
-    <a href="https://www.ankur.codes/en">
-      <img src="https://img.shields.io/badge/Portfolio-111111?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
-    </a>
-    <a href="https://github.com/Ankur02Sarkar">
-      <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-    </a>
-    <a href="https://linkedin.com/in/ankur-sarkar">
-      <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-    </a>
-    <a href="mailto:ankur02sarkar@gmail.com">
-      <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-    </a>
-    <a href="https://x.com/ankurships">
-      <img src="https://img.shields.io/badge/X%20(Twitter)-000000?style=for-the-badge&logo=x&logoColor=white" alt="X (Twitter)" />
-    </a>
-  </p>
-  <p>
-    <img src="https://img.shields.io/badge/AI%20Engineer-7C3AED?style=for-the-badge" alt="AI Engineer" />
-    <img src="https://img.shields.io/badge/Full--Stack%20Developer-0F766E?style=for-the-badge" alt="Full-Stack Developer" />
-    <img src="https://img.shields.io/badge/Next.js%20%26%20TypeScript-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js and TypeScript" />
-    <img src="https://img.shields.io/badge/Building%20Real%20Products-F59E0B?style=for-the-badge" alt="Building Real Products" />
-  </p>
-  <p>
-    <img src="https://komarev.com/ghpvc/?username=Ankur02Sarkar&style=for-the-badge&color=2563EB&label=PROFILE+VIEWS" alt="Profile views" />
-  </p>
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img src="assets/hero-light.svg" alt="Ankur Sarkar — AI engineer and full-stack developer. Ideas, shipped. I design and engineer AI products end to end, from the model to the interface to the systems underneath." width="100%">
+</picture>
+
+<p align="center">
+  <a href="https://www.ankur.codes/en"><strong>PORTFOLIO&nbsp;↗</strong></a>&nbsp;· <a href="mailto:ankur02sarkar@gmail.com"><strong>EMAIL&nbsp;↗</strong></a>&nbsp;· <a href="https://linkedin.com/in/ankur-sarkar"><strong>LINKEDIN&nbsp;↗</strong></a>&nbsp;· <a href="https://x.com/ankurships"><strong>X&nbsp;↗</strong></a>&nbsp;· <a href="https://github.com/Ankur02Sarkar?tab=repositories"><strong>GITHUB&nbsp;↗</strong></a>
+</p>
 
 ---
 
-## About Me
+## How I work
 
-```javascript
-const ankur = {
-  pronouns: ["He", "Him"],
-  focus: ["AI Engineering", "Full-Stack Development", "Product Building"],
-  gradBatch: ["2020 - 2024"],
-  languages: ["C", "C++", "Python", "JavaScript", "TypeScript"],
-  askMeAbout: [
-    "AI Products",
-    "Full Stack Development",
-    "Next.js Applications",
-    "API Development",
-    "Automation",
-    "Web Scraping",
-    "Cloud Services",
-    "UI/UX",
-    "Anime",
-  ],
-  technologies: {
-    ai: ["Generative AI", "AI Agents", "Automation Workflows"],
-    backEnd: {
-      js: ["Node.js", "Express.js"],
-      python: ["FastAPI"],
-      others: ["REST APIs", "AWS", "Automation Scripts"],
-    },
-    frontEnd: {
-      js: ["React.js", "Next.js", "React Native", "Vue.js"],
-      css: ["Tailwind CSS", "shadcn/ui", "Bootstrap"],
-    },
-    databases: ["MongoDB", "SQL", "Firebase"],
-    tools: ["Git", "Figma", "Cloudinary", "Stripe", "Clerk", "Liveblocks", "Convex"],
-    devOps: ["AWS Deployment Pipelines"],
-    others: ["Chromium Extensions Development (Plasmo, WXT, Vite, Vanilla)"],
-  },
-  systemDesign: ["Real-Time Collaboration", "PWA Architecture", "Scalable Product Systems"],
-  achievements: [
-    "Winner - Diversion Hackathon (Replit & 5ireLabs Track)",
-    "Web Dev Lead - GDSC JISCE (200+ students impacted)",
-    "Winner - Wonderathon AR Hackathon",
-  ],
-  currentGoal: "Build AI-powered products that solve real user problems",
-  x: "https://x.com/ankurships",
-  website: "https://www.ankur.codes/en",
-  github: "https://github.com/Ankur02Sarkar",
-  linkedin: "https://linkedin.com/in/ankur-sarkar",
-};
-```
+I turn ambitious ideas into AI products people actually use — across model behavior, the product interface, and the systems underneath.
 
----
-
-## Core Strengths
-
-- Building AI-enhanced products with practical, production-oriented workflows
-- Designing full-stack applications with modern frontend architecture and scalable backend systems
-- Translating product ideas into polished, deployable, user-facing experiences
-- Improving performance, developer experience, and real-world business outcomes
+- **Intelligence that earns its place.** AI features built around real user friction, not AI for its own sake.
+- **Interfaces people feel.** Fast, clear product surfaces that make complex systems feel simple.
+- **Systems that hold up.** Production-minded architecture, sensible APIs, and automation that keeps working after launch.
 
 ---
 

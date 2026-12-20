@@ -6,6 +6,7 @@
   "description": "Self-hosted visual assets and analytics for Ankur Sarkar's GitHub profile.",
   "scripts": {
     "generate": "node scripts/generate-observatory.mjs",
+    "artwork": "node scripts/generate-artwork.mjs",
     "test": "node --test tests/*.test.mjs",
     "preview": "node scripts/preview.mjs"
   },
