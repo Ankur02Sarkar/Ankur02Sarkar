@@ -4,6 +4,12 @@ import { fileURLToPath } from "node:url";
 import { assertSelfContainedSvg, writeAssetsAtomically } from "./lib/assets.mjs";
 import { renderHero, renderHeroMobile } from "./lib/hero.mjs";
 import { FLAGSHIP_PROJECTS, renderProjectPlate, renderProjectPlateMobile } from "./lib/projects.mjs";
+import {
+  renderExperience,
+  renderExperienceMobile,
+  renderFoundation,
+  renderFoundationMobile,
+} from "./lib/record.mjs";
 import { renderStack, renderStackMobile } from "./lib/stack.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,6 +32,14 @@ export function buildArtworkAssets() {
   files["stack-dark.svg"] = renderStack("dark");
   files["stack-mobile-light.svg"] = renderStackMobile("light");
   files["stack-mobile-dark.svg"] = renderStackMobile("dark");
+  files["record-experience-light.svg"] = renderExperience("light");
+  files["record-experience-dark.svg"] = renderExperience("dark");
+  files["record-experience-mobile-light.svg"] = renderExperienceMobile("light");
+  files["record-experience-mobile-dark.svg"] = renderExperienceMobile("dark");
+  files["record-foundation-light.svg"] = renderFoundation("light");
+  files["record-foundation-dark.svg"] = renderFoundation("dark");
+  files["record-foundation-mobile-light.svg"] = renderFoundationMobile("light");
+  files["record-foundation-mobile-dark.svg"] = renderFoundationMobile("dark");
   return files;
 }
 

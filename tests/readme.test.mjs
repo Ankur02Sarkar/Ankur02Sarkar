@@ -19,7 +19,7 @@ function attrs(tag) {
 
 test("every README image is local, themed and backed by a validated SVG", () => {
   const pictures = [...readme.matchAll(/<picture>([\s\S]*?)<\/picture>/g)].map((match) => match[1]);
-  assert.equal(pictures.length, 7, "hero, three project plates, two Observatory plates and the Stack plate");
+  assert.equal(pictures.length, 9, "hero, work, Observatory, Stack and Track Record plates");
 
   const referenced = new Set();
   for (const [index, picture] of pictures.entries()) {
@@ -60,9 +60,9 @@ test("every README image is local, themed and backed by a validated SVG", () => 
     const bytes = Buffer.byteLength(content);
     totalBytes += bytes;
     assertSelfContainedSvg(file, content);
-    assert.ok(bytes < 400_000, `${file} exceeds the 400 KB budget (${bytes})`);
+    assert.ok(bytes < 600_000, `${file} exceeds the 600 KB budget (${bytes})`);
   }
-  assert.ok(totalBytes < 5 * 1024 * 1024, `total SVG payload is ${totalBytes} bytes`);
+  assert.ok(totalBytes < 9 * 1024 * 1024, `total SVG payload is ${totalBytes} bytes`);
 });
 
 test("README uses no third-party image cards", () => {

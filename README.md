@@ -82,32 +82,21 @@
 
 ## Track Record
 
-### Experience
+<p><picture>
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/record-experience-mobile-dark.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/record-experience-mobile-light.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: dark)" srcset="assets/record-experience-dark.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: light)" srcset="assets/record-experience-light.svg">
+  <img src="assets/record-experience-light.svg" alt="Experience and measured impact: React Developer at RAPHAPLUS (Jul 2024 – Present) — built a real-time Firebase chat system and shipped doctor consultation, health management, and PWA features; 15% faster real-time sync and 10% higher user retention. Software Development Engineer at CURATEIT (Apr 2023 – May 2024) — shipped 12+ features, improved AI assistant bot workflows, and tightened code review and testing; 18% more user engagement, 12% higher user satisfaction, and 25% fewer production bug reports. SDE Intern at TIKAJ Technologies — built Vue.js and Linux-based solutions and supported deployment pipelines and workflow improvements; 20% faster development and 500+ users supported." width="100%">
+</picture></p>
 
-**React Developer · RAPHAPLUS** · *Jul 2024 – Present*
-- Built a real-time chat system with Firebase, improving synchronization by 15%.
-- Delivered doctor consultation, health management, and PWA features, and improved responsive UX patterns that lifted retention by 10%.
-
-**Software Development Engineer · CURATEIT** · *Apr 2023 – May 2024*
-- Shipped 12+ features that increased user engagement by 18%.
-- Improved AI assistant bot workflows and raised user satisfaction by 12%.
-- Strengthened code review and testing practices, reducing production bug reports by 25%.
-
-**SDE Intern · TIKAJ TECHNOLOGIES**
-- Built Vue.js and Linux-based solutions that reduced development time by 20%.
-- Supported deployment pipelines and workflow improvements for 500+ users.
-
-### Education
-
-**B.Tech in Electronics and Communication Engineering**  
-JIS College of Engineering · Kalyani, India  
-Oct 2020 – May 2024 · CGPA **8.79**
-
-### Awards & Leadership
-
-- **Winner** — Diversion Hackathon (Replit × 5ireLabs track)
-- **Winner** — Wonderathon AR Hackathon
-- **Web Development Lead** — GDSC JISCE, impacting 200+ students
+<p><picture>
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/record-foundation-mobile-dark.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/record-foundation-mobile-light.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: dark)" srcset="assets/record-foundation-dark.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: light)" srcset="assets/record-foundation-light.svg">
+  <img src="assets/record-foundation-light.svg" alt="Education, awards and leadership: B.Tech in Electronics and Communication Engineering, JIS College of Engineering, Kalyani, India, Oct 2020 – May 2024, CGPA 8.79. Winner, Diversion Hackathon, Replit × 5ireLabs track. Winner, Wonderathon AR Hackathon. Web Development Lead, GDSC JISCE, impacting 200+ students." width="100%">
+</picture></p>
 
 ---
 
