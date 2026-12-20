@@ -40,6 +40,9 @@ jobs:
       - name: Run generator tests
         run: npm test
 
+      - name: Generate static artwork
+        run: npm run artwork
+
       - name: Generate Observatory SVGs
         run: npm run generate
         env:
@@ -47,12 +50,12 @@ jobs:
 
       - name: Commit refreshed assets
         run: |
-          git add assets/observatory-*.svg
-          if git diff --cached --quiet -- assets/observatory-*.svg; then
-            echo "Observatory assets are already current."
+          git add assets/
+          if git diff --cached --quiet -- assets; then
+            echo "Profile assets are already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(observatory): refresh GitHub analytics"
+          git commit -m "chore(assets): refresh profile artwork and analytics"
           git push

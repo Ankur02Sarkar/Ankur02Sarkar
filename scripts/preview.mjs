@@ -52,7 +52,8 @@ html { background: ${pageBackground}; }
 body { margin: 0; background: ${pageBackground}; }
 .markdown-body { box-sizing: border-box; max-width: 944px; margin: 0 auto; padding: 28px 24px 48px; }
 .markdown-body img { background: transparent; }
-.markdown-body picture { display: block; margin: 0 0 16px; }
+.markdown-body p:has(> picture), .markdown-body p:has(> a > picture) { margin: 0 0 16px; }
+.markdown-body picture { display: block; margin: 0; }
 .markdown-body picture img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
 @media (max-width: 767px) { .markdown-body { padding: 16px 16px 32px; } }
 </style>

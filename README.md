@@ -1,8 +1,8 @@
-<picture>
+<p><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
   <img src="assets/hero-light.svg" alt="Ankur Sarkar — AI engineer and full-stack developer. Ideas, shipped. I design and engineer AI products end to end, from the model to the interface to the systems underneath." width="100%">
-</picture>
+</picture></p>
 
 <p align="center">
   <a href="https://www.ankur.codes/en"><strong>PORTFOLIO&nbsp;↗</strong></a>&nbsp;· <a href="mailto:ankur02sarkar@gmail.com"><strong>EMAIL&nbsp;↗</strong></a>&nbsp;· <a href="https://linkedin.com/in/ankur-sarkar"><strong>LINKEDIN&nbsp;↗</strong></a>&nbsp;· <a href="https://x.com/ankurships"><strong>X&nbsp;↗</strong></a>&nbsp;· <a href="https://github.com/Ankur02Sarkar?tab=repositories"><strong>GITHUB&nbsp;↗</strong></a>
@@ -78,16 +78,35 @@ I turn ambitious ideas into AI products people actually use — across model beh
 
 ---
 
-## Selected Projects
+## Selected Systems
 
-| Project | What It Does | Stack |
-| --- | --- | --- |
-| [MindMyJob](https://www.mindmyjob.com/) | AI job hunting platform designed to help users streamline job discovery and application workflows. | Next.js, Python |
-| [RankLens](https://ranklens-lsuj.onrender.com/) | AI SEO agent focused on improving search visibility and workflow efficiency. | Python, AI |
-| [Code Craft](https://code-craft-ankur.vercel.app/) | Turns text prompts into websites with a modern builder-style experience. | Next.js, TypeScript |
-| [GitGuru](https://gitguru.vercel.app/dashboard) | GitHub management tool built to simplify repository and developer workflows. | Next.js, TypeScript |
-| [AppointX](https://appointx.vercel.app/) | Scheduling product built for fast meeting coordination and smooth UX. | Next.js, Tailwind CSS |
-| [Bridge](https://bridgenet.vercel.app/) | Real-time collaboration app for interactive multi-user workflows. | React, Node.js |
+Three products in production — built end to end, from the first prototype to the last deployment detail.
+
+<p><a href="https://www.mindmyjob.com/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/project-mindmyjob-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/project-mindmyjob-light.svg">
+  <img src="assets/project-mindmyjob-light.svg" alt="MindMyJob — an AI job-hunting platform that turns an exhausting search into a focused pipeline. Open the live system." width="100%">
+</picture></a></p>
+
+<p><a href="https://ranklens-lsuj.onrender.com/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/project-ranklens-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/project-ranklens-light.svg">
+  <img src="assets/project-ranklens-light.svg" alt="RankLens — an AI SEO agent that turns search visibility into a repeatable growth workflow. Open the live system." width="100%">
+</picture></a></p>
+
+<p><a href="https://code-craft-ankur.vercel.app/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/project-code-craft-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/project-code-craft-light.svg">
+  <img src="assets/project-code-craft-light.svg" alt="Code Craft — a text-to-website builder that turns a plain prompt into a working interface. Open the live system." width="100%">
+</picture></a></p>
+
+### More builds
+
+- **[GitGuru](https://github.com/Ankur02Sarkar/gitguru)** — GitHub management dashboard for repositories and developer workflows. `Next.js` · `TypeScript`
+- **[AppointX](https://github.com/Ankur02Sarkar/appointx)** — Scheduling product for fast meeting coordination. `Next.js` · `Tailwind CSS`
+- **[Bridge](https://github.com/Ankur02Sarkar/Bridge)** — Real-time collaborative whiteboard synced across teams. `React` · `Node.js`
+- **[FotoRoom](https://github.com/Ankur02Sarkar/FotoRoom)** — Creative image-editing workspace. `Next.js` · `Tailwind CSS`
+- **[Career Mantra](https://github.com/Ankur02Sarkar/Career-Mantra)** — AI career-coaching platform. `Python` · `React`
 
 ---
 
@@ -119,7 +138,7 @@ I turn ambitious ideas into AI products people actually use — across model beh
 
 ## GitHub Observatory
 
-<picture>
+<p><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/observatory-activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/observatory-activity-light.svg">
   <img src="assets/observatory-activity-light.svg" alt="GitHub contribution field for the last 12 months, showing daily contributions, seven-day rhythm, current and longest streak, and active-day percentage" width="100%">
@@ -129,7 +148,7 @@ I turn ambitious ideas into AI products people actually use — across model beh
   <source media="(prefers-color-scheme: dark)" srcset="assets/observatory-languages-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/observatory-languages-light.svg">
   <img src="assets/observatory-languages-light.svg" alt="Language index and codebase metrics for original public repositories, including top languages by bytes, all-time contributions, commits, and pull requests" width="100%">
-</picture>
+</picture></p>
 
 ---
 
