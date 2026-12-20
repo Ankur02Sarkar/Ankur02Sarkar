@@ -192,20 +192,19 @@ const ankur = {
 
 ---
 
-## GitHub Analytics
+## GitHub Observatory
 
-<p align="center">
-  <img height="170" src="https://gitstats.ankur.codes/api?username=ankur02sarkar&show_icons=true&include_all_commits=true&count_private=true&theme=tokyonight&hide_border=true" alt="GitHub stats" />
-  <img height="170" src="https://gitstats.ankur.codes/api/top-langs?username=ankur02sarkar&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/observatory-activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/observatory-activity-light.svg">
+  <img src="assets/observatory-activity-light.svg" alt="GitHub contribution field for the last 12 months, showing daily contributions, seven-day rhythm, current and longest streak, and active-day percentage" width="100%">
+</picture>
 
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=ankur02sarkar&theme=tokyonight&hide_border=true" alt="GitHub streak" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=ankur02sarkar&theme=tokyo-night&area=true&hide_border=true" alt="Contribution graph" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/observatory-languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/observatory-languages-light.svg">
+  <img src="assets/observatory-languages-light.svg" alt="Language index and codebase metrics for original public repositories, including top languages by bytes, all-time contributions, commits, and pull requests" width="100%">
+</picture>
 
 ---
 
