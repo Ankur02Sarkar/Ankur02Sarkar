@@ -22,11 +22,18 @@ test("hero and project artwork ship as self-contained desktop and mobile SVGs", 
     "project-ranklens-light.svg",
     "project-ranklens-mobile-dark.svg",
     "project-ranklens-mobile-light.svg",
+    "stack-dark.svg",
+    "stack-light.svg",
+    "stack-mobile-dark.svg",
+    "stack-mobile-light.svg",
   ]);
 
   for (const [name, content] of Object.entries(files)) {
     assertSelfContainedSvg(name, content);
-    assert.match(content, /@media \(prefers-reduced-motion: reduce\)|viewBox="0 0 720 662"|viewBox="0 0 1120 318"/);
+    assert.match(
+      content,
+      /@media \(prefers-reduced-motion: reduce\)|viewBox="0 0 720 (662|1232)"|viewBox="0 0 1120 (318|664)"/,
+    );
     assert.doesNotMatch(content, /opacity:\s*0[;}\s]/, "content must never depend on animation to become visible");
     assert.ok(content.length < 350_000, `${name} should stay lightweight`);
   }

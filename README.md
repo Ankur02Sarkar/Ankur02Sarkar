@@ -12,19 +12,7 @@
 
 ---
 
-## How I work
-
-I turn ambitious ideas into AI products people actually use — across model behavior, the product interface, and the systems underneath.
-
-- **Intelligence that earns its place.** AI features built around real user friction, not AI for its own sake.
-- **Interfaces people feel.** Fast, clear product surfaces that make complex systems feel simple.
-- **Systems that hold up.** Production-minded architecture, sensible APIs, and automation that keeps working after launch.
-
----
-
 ## Selected Systems
-
-Three products in production — built end to end, from the first prototype to the last deployment detail.
 
 <p><a href="https://www.mindmyjob.com/"><picture>
   <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/project-mindmyjob-mobile-dark.svg">
@@ -78,22 +66,17 @@ Three products in production — built end to end, from the first prototype to t
   <img src="assets/observatory-languages-light.svg" alt="Language index and codebase metrics for original public repositories, including top languages by bytes, all-time contributions, commits, and pull requests" width="100%">
 </picture></p>
 
-<p align="center"><sub>Self-hosted data artwork, refreshed daily from live GitHub activity. <a href=".github/workflows/refresh-observatory.yml">View the pipeline.</a></sub></p>
-
 ---
 
 ## Stack
 
-A working stack for taking AI products from idea to production.
-
-| Layer | Tools |
-| --- | --- |
-| **Core languages** | TypeScript · JavaScript · Python · C · C++ |
-| **AI & automation** | Generative AI · AI agents · automation workflows · web scraping |
-| **Frontend** | React · Next.js · React Native · Vue.js · Tailwind CSS · shadcn/ui · Bootstrap |
-| **Backend & data** | Node.js · Express.js · FastAPI · REST APIs · MongoDB · SQL · Firebase |
-| **Cloud & product** | AWS deployment pipelines · Stripe · Clerk · Liveblocks · Convex · Cloudinary |
-| **Craft & systems** | Git · Figma · Chromium extensions (Plasmo, WXT, Vite, Vanilla JS) · PWAs · real-time collaboration |
+<p><picture>
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/stack-mobile-dark.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/stack-mobile-light.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: light)" srcset="assets/stack-light.svg">
+  <img src="assets/stack-light.svg" alt="Stack and toolkit for Ankur Sarkar across six layers: TypeScript, JavaScript, Python, C, C++; Generative AI, AI agents, automation workflows, web scraping; React, Next.js, React Native, Vue.js, Tailwind CSS, shadcn/ui, Bootstrap; Node.js, Express.js, FastAPI, REST APIs, MongoDB, SQL, Firebase; AWS deployment pipelines, Stripe, Clerk, Liveblocks, Convex, Cloudinary; Git, Figma, Chromium extensions, PWAs, real-time collaboration." width="100%">
+</picture></p>
 
 ---
 
