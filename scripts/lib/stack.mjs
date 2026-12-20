@@ -155,10 +155,10 @@ function plateHeader(theme, width, { mobile }) {
         fill: theme.muted,
         tracking: 1.0,
       }),
-      text("TYPE  ·  MODEL  ·  INTERFACE  ·  INFRASTRUCTURE", right, baselineY, 13, {
+      text(mobile ? "ANKUR.CODES / 2026" : "TYPE  ·  MODEL  ·  INTERFACE  ·  INFRASTRUCTURE", right, baselineY, 13, {
         style: "mono",
         fill: theme.muted,
-        tracking: 0.85,
+        tracking: mobile ? 0.95 : 0.85,
         anchor: "end",
       }),
     ].join("\n  "),
