@@ -83,14 +83,18 @@ test("current streak counts zero when both today and yesterday are empty", () =>
   assert.equal(data.allTime.currentStreak, 0);
 });
 
-test("both plates render self-contained light and dark SVGs", () => {
+test("both plates render desktop and mobile self-contained SVGs in two themes", () => {
   const data = aggregateObservatory(fixtureRaw(), NOW);
   const files = buildObservatoryAssets(data);
   assert.deepEqual(Object.keys(files).sort(), [
     "observatory-activity-dark.svg",
     "observatory-activity-light.svg",
+    "observatory-activity-mobile-dark.svg",
+    "observatory-activity-mobile-light.svg",
     "observatory-languages-dark.svg",
     "observatory-languages-light.svg",
+    "observatory-languages-mobile-dark.svg",
+    "observatory-languages-mobile-light.svg",
   ]);
 
   for (const [name, content] of Object.entries(files)) {
@@ -100,6 +104,11 @@ test("both plates render self-contained light and dark SVGs", () => {
     assert.match(content, /<desc id="desc">/);
     assert.doesNotMatch(content, /<script|javascript:|https?:\/\/(?!www\.w3\.org\/2000\/svg)/i);
     assert.ok(content.length < 450_000, `${name} should stay lightweight`);
+    if (name.includes("-mobile-")) {
+      assert.match(content, /viewBox="0 0 720 /);
+    } else {
+      assert.match(content, /viewBox="0 0 1120 /);
+    }
   }
 
   const light = files["observatory-activity-light.svg"];

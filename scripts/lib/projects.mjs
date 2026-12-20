@@ -322,3 +322,79 @@ function renderProject(project, themeName) {
 export function renderProjectPlate(project, themeName) {
   return renderProject(project, themeName);
 }
+
+/** Narrow-screen project plate with the same figure scaled to full panel width. */
+export function renderProjectPlateMobile(project, themeName) {
+  const theme = THEMES[themeName];
+  const width = 720;
+  const height = 662;
+  const panel = panelBase(theme);
+  const motif = MOTIFS[project.slug](theme);
+
+  const header = `SELECTED SYSTEMS  /  ${project.index}`;
+
+  const body = [
+    rect(0, 0, width, height, { fill: theme.paper }),
+    rect(0.75, 0.75, width - 1.5, height - 1.5, {
+      rx: 24,
+      fill: "none",
+      stroke: theme.line,
+      "stroke-width": 1.5,
+    }),
+    text(header, 34, 41, 14, {
+      style: "monoBold",
+      fill: theme.cobalt,
+      tracking: 1.35,
+    }),
+    text(project.category, width - 34, 41, 12.5, {
+      style: "mono",
+      fill: theme.muted,
+      tracking: 0.9,
+      anchor: "end",
+    }),
+    line(34, 60, width - 34, 60, { stroke: theme.line, "stroke-width": 1 }),
+
+    text(project.name, 30, 162, 94, {
+      style: "display",
+      fill: theme.ink,
+    }),
+    ...project.description.map((lineText, index) =>
+      text(lineText, 36, 218 + index * 36, 31, {
+        style: "serifItalic",
+        fill: theme.ink,
+      }),
+    ),
+
+    // Scale the 394x182 artwork panel to 618.6x285.7 and centre it.
+    `<g transform="translate(51 284) scale(1.57) translate(-684 -72)">
+      ${panel.markup}
+      ${text(project.figure, panel.x + 17, panel.y + 24, 11, {
+        style: "monoBold",
+        fill: theme.muted,
+        tracking: 1.05,
+      })}
+      ${motif}
+    </g>`,
+
+    text(project.stack, 36, 626, 14, {
+      style: "monoBold",
+      fill: theme.muted,
+      tracking: 1.05,
+    }),
+    text(project.cta, width - 36, 626, 15, {
+      style: "monoBold",
+      fill: theme.vermilion,
+      tracking: 1.1,
+      anchor: "end",
+    }),
+  ].join("\n  ");
+
+  return svgDocument({
+    width,
+    height,
+    title: `${project.name} — ${project.titleLabel} by Ankur Sarkar`,
+    description: `${project.description.join(" ")} Stack: ${project.stack.replaceAll("  /  ", ", ")}.`,
+    body,
+    background: theme.paper,
+  });
+}

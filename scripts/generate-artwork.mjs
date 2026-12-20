@@ -2,8 +2,8 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { assertSelfContainedSvg, writeAssetsAtomically } from "./lib/assets.mjs";
-import { renderHero } from "./lib/hero.mjs";
-import { FLAGSHIP_PROJECTS, renderProjectPlate } from "./lib/projects.mjs";
+import { renderHero, renderHeroMobile } from "./lib/hero.mjs";
+import { FLAGSHIP_PROJECTS, renderProjectPlate, renderProjectPlateMobile } from "./lib/projects.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assetsDir = path.join(root, "assets");
@@ -12,10 +12,14 @@ export function buildArtworkAssets() {
   const files = {
     "hero-light.svg": renderHero("light"),
     "hero-dark.svg": renderHero("dark"),
+    "hero-mobile-light.svg": renderHeroMobile("light"),
+    "hero-mobile-dark.svg": renderHeroMobile("dark"),
   };
   for (const project of FLAGSHIP_PROJECTS) {
     files[`project-${project.slug}-light.svg`] = renderProjectPlate(project, "light");
     files[`project-${project.slug}-dark.svg`] = renderProjectPlate(project, "dark");
+    files[`project-${project.slug}-mobile-light.svg`] = renderProjectPlateMobile(project, "light");
+    files[`project-${project.slug}-mobile-dark.svg`] = renderProjectPlateMobile(project, "dark");
   }
   return files;
 }

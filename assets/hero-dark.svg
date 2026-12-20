@@ -61,7 +61,7 @@
       <circle cx="0" cy="-62" r="4.5" fill="#7E9BFF"/>
       <circle cx="0" cy="62" r="3" fill="#7E9BFF" opacity="0.5"/>
     </g>
-    <circle r="36.720000000000006" fill="none" stroke="#F3EEE4" stroke-width="1.2" opacity="0.55"/>
+    <circle r="36.72" fill="none" stroke="#F3EEE4" stroke-width="1.2" opacity="0.55"/>
     <circle r="19.83" fill="none" stroke="#F3EEE4" stroke-width="1" opacity="0.24"/>
     <circle r="15" fill="#F3EEE4"/>
     <circle r="25" fill="#FF6B3B" opacity="0.28" class="hero-pulse"/>

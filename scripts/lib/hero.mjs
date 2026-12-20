@@ -36,11 +36,12 @@ const HERO_CSS = `
 `;
 
 function renderDial(theme, cx, cy, radius) {
+  const unit = radius / 108;
   const ticks = [];
   for (let index = 0; index < 72; index += 1) {
     const angle = (index * 5 * Math.PI) / 180;
-    const inner = index % 6 === 0 ? radius - 15 : radius - 9;
-    const outer = radius - 1;
+    const inner = index % 6 === 0 ? radius - 15 * unit : radius - 9 * unit;
+    const outer = radius - 1 * unit;
     ticks.push(
       line(
         Math.sin(angle) * inner,
@@ -49,7 +50,7 @@ function renderDial(theme, cx, cy, radius) {
         -Math.cos(angle) * outer,
         {
           stroke: theme.ink,
-          "stroke-width": index % 6 === 0 ? 1.6 : 1,
+          "stroke-width": (index % 6 === 0 ? 1.6 : 1) * unit,
           opacity: index % 6 === 0 ? 0.65 : 0.34,
         },
       ),
@@ -61,13 +62,13 @@ function renderDial(theme, cx, cy, radius) {
     const angle = (index * 7.5 * Math.PI) / 180;
     dashedTicks.push(
       line(
-        Math.sin(angle) * (radius - 27),
-        -Math.cos(angle) * (radius - 27),
-        Math.sin(angle) * (radius - 22),
-        -Math.cos(angle) * (radius - 22),
+        Math.sin(angle) * (radius - 27 * unit),
+        -Math.cos(angle) * (radius - 27 * unit),
+        Math.sin(angle) * (radius - 22 * unit),
+        -Math.cos(angle) * (radius - 22 * unit),
         {
           stroke: theme.cobalt,
-          "stroke-width": 1.5,
+          "stroke-width": 1.5 * unit,
           opacity: 0.65,
         },
       ),
@@ -79,7 +80,7 @@ function renderDial(theme, cx, cy, radius) {
       circle(
         Math.sin((offset * Math.PI) / 180) * orbitRadius,
         -Math.cos((offset * Math.PI) / 180) * orbitRadius,
-        index === 0 ? 6 : index === 1 ? 4.2 : 2.6,
+        (index === 0 ? 6 : index === 1 ? 4.2 : 2.6) * unit,
         {
           fill: theme.vermilion,
           opacity: index === 0 ? 1 : index === 1 ? 0.48 : 0.22,
@@ -88,41 +89,41 @@ function renderDial(theme, cx, cy, radius) {
     );
 
   const outer = radius;
-  const innerDashed = radius - 24;
-  const orbit = radius - 18;
-  const innerOrbit = radius - 46;
+  const innerDashed = radius - 24 * unit;
+  const orbit = radius - 18 * unit;
+  const innerOrbit = radius - 46 * unit;
   const core = radius * 0.34;
 
   return `<g transform="translate(${round(cx)} ${round(cy)})">
-    <circle r="${outer}" fill="none" stroke="${theme.line}" stroke-width="1.5"/>
-    <circle r="${orbit}" fill="none" stroke="${theme.ink}" stroke-width="1" opacity="0.14"/>
-    <line x1="${-outer}" y1="0" x2="${outer}" y2="0" stroke="${theme.ink}" stroke-width="1" opacity="0.16"/>
-    <line x1="0" y1="${-outer}" x2="0" y2="${outer}" stroke="${theme.ink}" stroke-width="1" opacity="0.16"/>
+    <circle r="${outer}" fill="none" stroke="${theme.line}" stroke-width="${round(1.5 * unit)}"/>
+    <circle r="${round(orbit)}" fill="none" stroke="${theme.ink}" stroke-width="${round(1 * unit)}" opacity="0.14"/>
+    <line x1="${-outer}" y1="0" x2="${outer}" y2="0" stroke="${theme.ink}" stroke-width="${round(1 * unit)}" opacity="0.16"/>
+    <line x1="0" y1="${-outer}" x2="0" y2="${outer}" stroke="${theme.ink}" stroke-width="${round(1 * unit)}" opacity="0.16"/>
     <g class="hero-spin">
       ${ticks.join("")}
     </g>
     <g class="hero-spin-reverse">
       ${dashedTicks.join("")}
-      <circle r="${innerDashed}" fill="none" stroke="${theme.cobalt}" stroke-width="1.4" stroke-dasharray="2 7" opacity="0.8"/>
+      <circle r="${round(innerDashed)}" fill="none" stroke="${theme.cobalt}" stroke-width="${round(1.4 * unit)}" stroke-dasharray="${round(2 * unit)} ${round(7 * unit)}" opacity="0.8"/>
     </g>
     <g transform="rotate(32)">
-      <ellipse rx="${orbit - 1}" ry="${round(orbit * 0.34)}" fill="none" stroke="${theme.ink}" stroke-width="1.1" opacity="0.36"/>
+      <ellipse rx="${round(orbit - 1 * unit)}" ry="${round(orbit * 0.34)}" fill="none" stroke="${theme.ink}" stroke-width="${round(1.1 * unit)}" opacity="0.36"/>
     </g>
     <g transform="rotate(-38)">
-      <ellipse rx="${orbit - 8}" ry="${round(orbit * 0.44)}" fill="none" stroke="${theme.cobalt}" stroke-width="1.6" opacity="0.72"/>
+      <ellipse rx="${round(orbit - 8 * unit)}" ry="${round(orbit * 0.44)}" fill="none" stroke="${theme.cobalt}" stroke-width="${round(1.6 * unit)}" opacity="0.72"/>
     </g>
     <g class="hero-spin-fast">
       ${comet(orbit).join("")}
     </g>
     <g class="hero-spin-reverse">
-      <circle cx="0" cy="${-innerOrbit}" r="4.5" fill="${theme.cobalt}"/>
-      <circle cx="0" cy="${innerOrbit}" r="3" fill="${theme.cobalt}" opacity="0.5"/>
+      <circle cx="0" cy="${round(-innerOrbit)}" r="${round(4.5 * unit)}" fill="${theme.cobalt}"/>
+      <circle cx="0" cy="${round(innerOrbit)}" r="${round(3 * unit)}" fill="${theme.cobalt}" opacity="0.5"/>
     </g>
-    <circle r="${core}" fill="none" stroke="${theme.ink}" stroke-width="1.2" opacity="0.55"/>
-    <circle r="${round(core * 0.54)}" fill="none" stroke="${theme.ink}" stroke-width="1" opacity="0.24"/>
-    <circle r="15" fill="${theme.ink}"/>
-    <circle r="25" fill="${theme.vermilion}" opacity="0.28" class="hero-pulse"/>
-    <circle r="7.5" fill="${theme.vermilion}"/>
+    <circle r="${round(core)}" fill="none" stroke="${theme.ink}" stroke-width="${round(1.2 * unit)}" opacity="0.55"/>
+    <circle r="${round(core * 0.54)}" fill="none" stroke="${theme.ink}" stroke-width="${round(1 * unit)}" opacity="0.24"/>
+    <circle r="${round(15 * unit)}" fill="${theme.ink}"/>
+    <circle r="${round(25 * unit)}" fill="${theme.vermilion}" opacity="0.28" class="hero-pulse"/>
+    <circle r="${round(7.5 * unit)}" fill="${theme.vermilion}"/>
   </g>`;
 }
 
@@ -238,6 +239,94 @@ export function renderHero(themeName) {
     height,
     title,
     description,
+    defs: `<style>${HERO_CSS}</style>`,
+    body,
+    background: theme.paper,
+  });
+}
+
+/** Narrow-screen cover selected by <picture> below GitHub's 768px breakpoint. */
+export function renderHeroMobile(themeName) {
+  const theme = THEMES[themeName];
+  const width = 720;
+  const height = 748;
+  const left = 34;
+  const right = width - 34;
+
+  const body = [
+    rect(0, 0, width, height, { fill: theme.paper }),
+    rect(0.75, 0.75, width - 1.5, height - 1.5, {
+      rx: 24,
+      fill: "none",
+      stroke: theme.line,
+      "stroke-width": 1.5,
+    }),
+
+    text("ANKUR SARKAR  /  2026", left, 44, 14, {
+      style: "monoBold",
+      fill: theme.cobalt,
+      tracking: 1.45,
+    }),
+    text("AI ENGINEER × FULL-STACK", right, 44, 13, {
+      style: "mono",
+      fill: theme.ink,
+      tracking: 1.05,
+      anchor: "end",
+      opacity: 0.8,
+    }),
+    line(left, 62, right, 62, { stroke: theme.line, "stroke-width": 1 }),
+
+    `<g class="hero-rise" style="animation-delay:0.04s">${text("ANKUR", left - 4, 264, 214, {
+      style: "display",
+      fill: theme.ink,
+    })}</g>`,
+    `<g class="hero-rise" style="animation-delay:0.14s">${text("SARKAR", left - 4, 448, 214, {
+      style: "display",
+      fill: theme.cobalt,
+    })}</g>`,
+
+    renderDial(theme, 626, 178, 62),
+
+    `<g class="hero-rise" style="animation-delay:0.26s">${text("ideas,", left, 512, 62, {
+      style: "serifItalic",
+      fill: theme.ink,
+    })}</g>`,
+    `<g class="hero-rise" style="animation-delay:0.34s">${text("shipped.", left, 572, 62, {
+      style: "serifItalic",
+      fill: theme.vermilion,
+    })}</g>`,
+
+    `<g class="hero-fade" style="animation-delay:0.5s">
+      ${text("I design and engineer AI products end to end —", left, 640, 30, {
+        style: "serifItalic",
+        fill: theme.ink,
+      })}
+      ${text("from the model, to the interface, to the systems underneath.", left, 678, 30, {
+        style: "serifItalic",
+        fill: theme.ink,
+      })}
+    </g>`,
+
+    line(left, 704, right, 704, { stroke: theme.line, "stroke-width": 1 }),
+    text("01  SELECTED SYSTEMS  ↓", left, 730, 14, {
+      style: "monoBold",
+      fill: theme.ink,
+      tracking: 1.2,
+    }),
+    text("02  OBSERVATORY  ↓", right, 730, 14, {
+      style: "monoBold",
+      fill: theme.vermilion,
+      tracking: 1.2,
+      anchor: "end",
+    }),
+  ].join("\n  ");
+
+  return svgDocument({
+    width,
+    height,
+    title: "Ankur Sarkar — AI engineer and full-stack developer. Ideas, shipped.",
+    description:
+      "Editorial cover for Ankur Sarkar: AI engineer and full-stack developer based in Bengaluru. I design and engineer AI products end to end, from the model to the interface to the systems underneath.",
     defs: `<style>${HERO_CSS}</style>`,
     body,
     background: theme.paper,

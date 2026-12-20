@@ -1,6 +1,8 @@
 <p><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/hero-mobile-light.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: light)" srcset="assets/hero-light.svg">
   <img src="assets/hero-light.svg" alt="Ankur Sarkar — AI engineer and full-stack developer. Ideas, shipped. I design and engineer AI products end to end, from the model to the interface to the systems underneath." width="100%">
 </picture></p>
 
@@ -25,20 +27,26 @@ I turn ambitious ideas into AI products people actually use — across model beh
 Three products in production — built end to end, from the first prototype to the last deployment detail.
 
 <p><a href="https://www.mindmyjob.com/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-mindmyjob-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-mindmyjob-light.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/project-mindmyjob-mobile-dark.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/project-mindmyjob-mobile-light.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: dark)" srcset="assets/project-mindmyjob-dark.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: light)" srcset="assets/project-mindmyjob-light.svg">
   <img src="assets/project-mindmyjob-light.svg" alt="MindMyJob — an AI job-hunting platform that turns an exhausting search into a focused pipeline. Open the live system." width="100%">
 </picture></a></p>
 
 <p><a href="https://ranklens-lsuj.onrender.com/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-ranklens-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-ranklens-light.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/project-ranklens-mobile-dark.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/project-ranklens-mobile-light.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: dark)" srcset="assets/project-ranklens-dark.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: light)" srcset="assets/project-ranklens-light.svg">
   <img src="assets/project-ranklens-light.svg" alt="RankLens — an AI SEO agent that turns search visibility into a repeatable growth workflow. Open the live system." width="100%">
 </picture></a></p>
 
 <p><a href="https://code-craft-ankur.vercel.app/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-code-craft-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-code-craft-light.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/project-code-craft-mobile-dark.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/project-code-craft-mobile-light.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: dark)" srcset="assets/project-code-craft-dark.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: light)" srcset="assets/project-code-craft-light.svg">
   <img src="assets/project-code-craft-light.svg" alt="Code Craft — a text-to-website builder that turns a plain prompt into a working interface. Open the live system." width="100%">
 </picture></a></p>
 
@@ -55,14 +63,18 @@ Three products in production — built end to end, from the first prototype to t
 ## GitHub Observatory
 
 <p><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/observatory-activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/observatory-activity-light.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/observatory-activity-mobile-dark.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/observatory-activity-mobile-light.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: dark)" srcset="assets/observatory-activity-dark.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: light)" srcset="assets/observatory-activity-light.svg">
   <img src="assets/observatory-activity-light.svg" alt="GitHub contribution field for the last 12 months, showing daily contributions, seven-day rhythm, current and longest streak, and active-day percentage" width="100%">
 </picture></p>
 
 <p><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/observatory-languages-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/observatory-languages-light.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/observatory-languages-mobile-dark.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/observatory-languages-mobile-light.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: dark)" srcset="assets/observatory-languages-dark.svg">
+  <source media="(min-width: 768px) and (prefers-color-scheme: light)" srcset="assets/observatory-languages-light.svg">
   <img src="assets/observatory-languages-light.svg" alt="Language index and codebase metrics for original public repositories, including top languages by bytes, all-time contributions, commits, and pull requests" width="100%">
 </picture></p>
 

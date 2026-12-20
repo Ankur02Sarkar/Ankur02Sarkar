@@ -25,13 +25,22 @@ test("every README image is local, themed and backed by a validated SVG", () => 
   for (const [index, picture] of pictures.entries()) {
     const sources = [...picture.matchAll(/<source\b[^>]*>/g)].map((match) => attrs(match[0]));
     const images = [...picture.matchAll(/<img\b[^>]*>/g)].map((match) => attrs(match[0]));
-    assert.equal(sources.length, 2, `picture ${index + 1} needs light and dark sources`);
+    assert.equal(sources.length, 4, `picture ${index + 1} needs mobile and desktop sources in both themes`);
     assert.equal(images.length, 1, `picture ${index + 1} needs one fallback image`);
-    assert.equal(sources[0].media, "(prefers-color-scheme: dark)");
-    assert.equal(sources[1].media, "(prefers-color-scheme: light)");
+    assert.deepEqual(
+      sources.map((source) => source.media),
+      [
+        "(max-width: 767px) and (prefers-color-scheme: dark)",
+        "(max-width: 767px) and (prefers-color-scheme: light)",
+        "(min-width: 768px) and (prefers-color-scheme: dark)",
+        "(min-width: 768px) and (prefers-color-scheme: light)",
+      ],
+    );
     assert.match(images[0].alt, /[A-Za-z]{4}/, "image needs meaningful alt text");
+    assert.match(sources[0].srcset, /-mobile-dark\.svg$/);
+    assert.match(sources[3].srcset, /(?<!-mobile)-light\.svg$/);
 
-    for (const file of [sources[0].srcset, sources[1].srcset, images[0].src]) {
+    for (const file of [...sources.map((source) => source.srcset), images[0].src]) {
       assert.match(file, /^assets\/[a-z0-9-]+\.svg$/);
       assert.ok(fs.existsSync(path.join(root, file)), `${file} is missing`);
       referenced.add(file);
@@ -53,7 +62,7 @@ test("every README image is local, themed and backed by a validated SVG", () => 
     assertSelfContainedSvg(file, content);
     assert.ok(bytes < 400_000, `${file} exceeds the 400 KB budget (${bytes})`);
   }
-  assert.ok(totalBytes < 2 * 1024 * 1024, `total SVG payload is ${totalBytes} bytes`);
+  assert.ok(totalBytes < 4 * 1024 * 1024, `total SVG payload is ${totalBytes} bytes`);
 });
 
 test("README uses no third-party image cards", () => {
