@@ -245,7 +245,7 @@ export function renderHero(themeName) {
   });
 }
 
-/** Narrow-screen cover selected by <picture> below GitHub's 768px breakpoint. */
+/** Narrow-screen cover selected by <picture> at GitHub's narrow and tablet widths. */
 export function renderHeroMobile(themeName) {
   const theme = THEMES[themeName];
   const width = 720;

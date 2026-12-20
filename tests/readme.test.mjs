@@ -30,10 +30,10 @@ test("every README image is local, themed and backed by a validated SVG", () => 
     assert.deepEqual(
       sources.map((source) => source.media),
       [
-        "(max-width: 767px) and (prefers-color-scheme: dark)",
-        "(max-width: 767px) and (prefers-color-scheme: light)",
-        "(min-width: 768px) and (prefers-color-scheme: dark)",
-        "(min-width: 768px) and (prefers-color-scheme: light)",
+        "(max-width: 900px) and (prefers-color-scheme: dark)",
+        "(max-width: 900px) and (prefers-color-scheme: light)",
+        "(min-width: 901px) and (prefers-color-scheme: dark)",
+        "(min-width: 901px) and (prefers-color-scheme: light)",
       ],
     );
     assert.match(images[0].alt, /[A-Za-z]{4}/, "image needs meaningful alt text");
