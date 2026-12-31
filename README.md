@@ -14,6 +14,22 @@
 
 ## Selected Systems
 
+<p><a href="https://framekit.ankur.codes/"><picture>
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/project-framekit-mobile-dark.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/project-framekit-mobile-light.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: dark)" srcset="assets/project-framekit-dark.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: light)" srcset="assets/project-framekit-light.svg">
+  <img src="assets/project-framekit-light.svg" alt="FrameKit — a local-first desktop studio where coding agents edit, preview and export videos end to end. Open the live system." width="100%">
+</picture></a></p>
+
+<p><a href="https://github.com/Ankur02Sarkar/Commit-Sniffer"><picture>
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/project-commit-sniffer-mobile-dark.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/project-commit-sniffer-mobile-light.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: dark)" srcset="assets/project-commit-sniffer-dark.svg">
+  <source media="(min-width: 901px) and (prefers-color-scheme: light)" srcset="assets/project-commit-sniffer-light.svg">
+  <img src="assets/project-commit-sniffer-light.svg" alt="Commit Sniffer — a deterministic pre-commit gate that catches secrets, unsafe code and supply-chain risks. Open the repository." width="100%">
+</picture></a></p>
+
 <p><a href="https://www.mindmyjob.com/"><picture>
   <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/project-mindmyjob-mobile-dark.svg">
   <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/project-mindmyjob-mobile-light.svg">
@@ -22,26 +38,10 @@
   <img src="assets/project-mindmyjob-light.svg" alt="MindMyJob — an AI job-hunting platform that turns an exhausting search into a focused pipeline. Open the live system." width="100%">
 </picture></a></p>
 
-<p><a href="https://ranklens-lsuj.onrender.com/"><picture>
-  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/project-ranklens-mobile-dark.svg">
-  <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/project-ranklens-mobile-light.svg">
-  <source media="(min-width: 901px) and (prefers-color-scheme: dark)" srcset="assets/project-ranklens-dark.svg">
-  <source media="(min-width: 901px) and (prefers-color-scheme: light)" srcset="assets/project-ranklens-light.svg">
-  <img src="assets/project-ranklens-light.svg" alt="RankLens — an AI SEO agent that turns search visibility into a repeatable growth workflow. Open the live system." width="100%">
-</picture></a></p>
-
-<p><a href="https://code-craft-ankur.vercel.app/"><picture>
-  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/project-code-craft-mobile-dark.svg">
-  <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/project-code-craft-mobile-light.svg">
-  <source media="(min-width: 901px) and (prefers-color-scheme: dark)" srcset="assets/project-code-craft-dark.svg">
-  <source media="(min-width: 901px) and (prefers-color-scheme: light)" srcset="assets/project-code-craft-light.svg">
-  <img src="assets/project-code-craft-light.svg" alt="Code Craft — a text-to-website builder that turns a plain prompt into a working interface. Open the live system." width="100%">
-</picture></a></p>
-
 ### More builds
 
+- **[Code Craft](https://code-craft-ankur.vercel.app/)** — Text-to-website builder that turns a plain prompt into a working interface. `Next.js` · `TypeScript`
 - **[GitGuru](https://github.com/Ankur02Sarkar/gitguru)** — GitHub management dashboard for repositories and developer workflows. `Next.js` · `TypeScript`
-- **[AppointX](https://github.com/Ankur02Sarkar/appointx)** — Scheduling product for fast meeting coordination. `Next.js` · `Tailwind CSS`
 - **[Bridge](https://github.com/Ankur02Sarkar/Bridge)** — Real-time collaborative whiteboard synced across teams. `React` · `Node.js`
 - **[FotoRoom](https://github.com/Ankur02Sarkar/FotoRoom)** — Creative image-editing workspace. `Next.js` · `Tailwind CSS`
 - **[Career Mantra](https://github.com/Ankur02Sarkar/Career-Mantra)** — AI career-coaching platform. `Python` · `React`
@@ -75,7 +75,7 @@
   <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/stack-mobile-light.svg">
   <source media="(min-width: 901px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
   <source media="(min-width: 901px) and (prefers-color-scheme: light)" srcset="assets/stack-light.svg">
-  <img src="assets/stack-light.svg" alt="Stack and toolkit for Ankur Sarkar across six layers: TypeScript, JavaScript, Python, C, C++; Generative AI, AI agents, automation workflows, web scraping; React, Next.js, React Native, Vue.js, Tailwind CSS, shadcn/ui, Bootstrap; Node.js, Express.js, FastAPI, REST APIs, MongoDB, SQL, Firebase; AWS deployment pipelines, Stripe, Clerk, Liveblocks, Convex, Cloudinary; Git, Figma, Chromium extensions, PWAs, real-time collaboration." width="100%">
+  <img src="assets/stack-light.svg" alt="Stack and toolkit for Ankur Sarkar across six layers: TypeScript, JavaScript, Python, C, C++, Rust; Generative AI, AI agents, coding agents, automation workflows, web scraping; React, Next.js, React Native, Vue.js, Tailwind CSS, shadcn/ui, Expo; Node.js, Bun, FastAPI, REST APIs, PostgreSQL, Supabase, MongoDB, Firebase; AWS, Cloudflare Workers, Docker, Stripe, Razorpay, Clerk, Cloudinary; Git, Chrome extensions, Figma, Plasmo, WXT, Vite, Vanilla JS, PWAs, real-time collaboration." width="100%">
 </picture></p>
 
 ---
@@ -87,7 +87,7 @@
   <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/record-experience-mobile-light.svg">
   <source media="(min-width: 901px) and (prefers-color-scheme: dark)" srcset="assets/record-experience-dark.svg">
   <source media="(min-width: 901px) and (prefers-color-scheme: light)" srcset="assets/record-experience-light.svg">
-  <img src="assets/record-experience-light.svg" alt="Experience and measured impact: React Developer at RAPHAPLUS (Jul 2024 – Present) — built a real-time Firebase chat system and shipped doctor consultation, health management, and PWA features; 15% faster real-time sync and 10% higher user retention. Software Development Engineer at CURATEIT (Apr 2023 – May 2024) — shipped 12+ features, improved AI assistant bot workflows, and tightened code review and testing; 18% more user engagement, 12% higher user satisfaction, and 25% fewer production bug reports. SDE Intern at TIKAJ Technologies — built Vue.js and Linux-based solutions and supported deployment pipelines and workflow improvements; 20% faster development and 500+ users supported." width="100%">
+  <img src="assets/record-experience-light.svg" alt="Experience and measured impact: React Developer at RAPHAPLUS (Jul 2024 – Present) — built Firebase chat, doctor consultation, and PWA features, led the Flutter-to-React Native migration (Expo SDK 58, Uniwind); 15% faster message sync, 30% faster response time, and 25% faster releases. Software Development Engineer at CURATEIT (Apr 2023 – May 2024) — shipped 12+ features, overhauled AI assistant bots, and instituted code review and tests, cutting regressions 20%; 18% more user engagement, 12% higher user satisfaction, and 25% fewer production bug reports. SDE Intern at TIKAJ Technologies (Jan 2023 – Mar 2023) — engineered Vue.js and Linux apps with automated build/deploy scripts, cutting release overhead 30% for 500+ users; 20% faster development and 500+ users supported." width="100%">
 </picture></p>
 
 <p><picture>

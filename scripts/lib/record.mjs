@@ -17,12 +17,13 @@ export const EXPERIENCE_ROLES = [
     dates: "JUL 2024 — PRESENT",
     accent: "vermilion",
     summary: [
-      "Built a real-time Firebase chat system and shipped doctor consultation,",
-      "health management, and PWA features.",
+      "Built Firebase chat, doctor consultation, PWA features; led",
+      "Flutter-to-React Native migration (Expo SDK 58, Uniwind).",
     ],
     metrics: [
-      { value: "15%", label: "FASTER REAL-TIME SYNC" },
-      { value: "10%", label: "HIGHER USER RETENTION" },
+      { value: "15%", label: "FASTER MESSAGE SYNC" },
+      { value: "30%", label: "FASTER RESPONSE TIME" },
+      { value: "25%", label: "FASTER RELEASES" },
     ],
   },
   {
@@ -32,8 +33,8 @@ export const EXPERIENCE_ROLES = [
     dates: "APR 2023 — MAY 2024",
     accent: "cobalt",
     summary: [
-      "Shipped 12+ features, improved AI assistant bot workflows, and",
-      "tightened code review and testing practices.",
+      "Shipped 12+ features, overhauled AI assistant bots, instituted",
+      "code review and tests, cutting regressions 20%.",
     ],
     metrics: [
       { value: "18%", label: "MORE USER ENGAGEMENT" },
@@ -45,11 +46,11 @@ export const EXPERIENCE_ROLES = [
     index: "03",
     title: "SDE Intern",
     company: "TIKAJ TECHNOLOGIES",
-    dates: "INTERNSHIP",
+    dates: "JAN 2023 — MAR 2023",
     accent: "sky",
     summary: [
-      "Built Vue.js and Linux-based solutions and supported deployment",
-      "pipelines and workflow improvements.",
+      "Engineered Vue.js and Linux apps with automated build/deploy",
+      "scripts, cutting release overhead 30% for 500+ users.",
     ],
     metrics: [
       { value: "20%", label: "FASTER DEVELOPMENT" },
@@ -248,7 +249,7 @@ export function renderExperience(themeName) {
 export function renderExperienceMobile(themeName) {
   const theme = THEMES[themeName];
   const width = 720;
-  const height = 1240;
+  const height = 1322;
   const left = 34;
   const right = width - left;
   const blocks = [];

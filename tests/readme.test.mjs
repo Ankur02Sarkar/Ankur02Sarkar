@@ -100,6 +100,23 @@ test("README stays free of meta commentary and filler", () => {
   assert.match(readme, /<a href="mailto:ankur02sarkar@gmail\.com"><picture>/);
 });
 
+test("README features the flagship projects in order", () => {
+  const flagship = [
+    ['href="https://framekit.ankur.codes/"', "assets/project-framekit-light.svg"],
+    ['href="https://github.com/Ankur02Sarkar/Commit-Sniffer"', "assets/project-commit-sniffer-light.svg"],
+    ['href="https://www.mindmyjob.com/"', "assets/project-mindmyjob-light.svg"],
+  ];
+  let previous = -1;
+  for (const [href, asset] of flagship) {
+    const assetIndex = readme.indexOf(asset);
+    const hrefIndex = readme.indexOf(href);
+    assert.ok(hrefIndex > previous, `${href} missing or out of order`);
+    assert.ok(assetIndex > previous, `${asset} missing or out of order`);
+    previous = assetIndex;
+  }
+  assert.doesNotMatch(readme, /project-ranklens|project-code-craft/);
+});
+
 test("README local links resolve inside the repository", () => {
   const localLinks = [...readme.matchAll(/(?:href="|src="|srcset="|\]\()(?!https?:|mailto:|#)([^")\s]+)/g)].map(
     (match) => match[1],

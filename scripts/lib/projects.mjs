@@ -5,15 +5,46 @@ import {
   measureText,
   rect,
   round,
-  smoothPath,
   svgDocument,
   text,
 } from "./design.mjs";
 
 export const FLAGSHIP_PROJECTS = [
   {
-    slug: "mindmyjob",
+    slug: "framekit",
     index: "01",
+    name: "FrameKit",
+    category: "AGENTIC VIDEO STUDIO",
+    titleLabel: "agentic video studio",
+    description: [
+      "A local-first desktop studio where coding agents",
+      "edit, preview and export videos end to end.",
+    ],
+    stack: "RUST  /  TYPESCRIPT  /  FFMPEG",
+    cta: "FRAMEKIT.ANKUR.CODES  ↗",
+    url: "https://framekit.ankur.codes/",
+    figure: "FIG. 01 / EDIT TIMELINE",
+    alt: "FrameKit — a local-first desktop studio where coding agents edit, preview and export videos end to end. Open the live system.",
+  },
+  {
+    slug: "commit-sniffer",
+    index: "02",
+    name: "Commit Sniffer",
+    category: "PRE-COMMIT POLICY GATE",
+    titleLabel: "pre-commit policy gate",
+    description: [
+      "A deterministic pre-commit gate that catches",
+      "secrets, unsafe code and supply-chain risks.",
+    ],
+    stack: "TYPESCRIPT  /  BUN  /  AST",
+    cta: "VIEW ON GITHUB  ↗",
+    url: "https://github.com/Ankur02Sarkar/Commit-Sniffer",
+    figure: "FIG. 02 / DIFF GATE",
+    alt: "Commit Sniffer — a deterministic pre-commit gate that catches secrets, unsafe code and supply-chain risks. Open the repository.",
+  },
+  {
+    slug: "mindmyjob",
+    index: "03",
     name: "MindMyJob",
     category: "AI JOB SEARCH PLATFORM",
     titleLabel: "AI job search platform",
@@ -24,40 +55,8 @@ export const FLAGSHIP_PROJECTS = [
     stack: "NEXT.JS  /  PYTHON  /  AI PRODUCT",
     cta: "MINDMYJOB.COM  ↗",
     url: "https://www.mindmyjob.com/",
-    figure: "FIG. 01 / MATCH FIELD",
+    figure: "FIG. 03 / MATCH FIELD",
     alt: "MindMyJob — an AI job-hunting platform that turns an exhausting search into a focused pipeline. Open the live system.",
-  },
-  {
-    slug: "ranklens",
-    index: "02",
-    name: "RankLens",
-    category: "AI SEO AGENT",
-    titleLabel: "AI SEO agent",
-    description: [
-      "An AI SEO agent that turns search visibility",
-      "into a repeatable growth workflow.",
-    ],
-    stack: "PYTHON  /  AI AGENT  /  SEO",
-    cta: "OPEN LIVE SYSTEM  ↗",
-    url: "https://ranklens-lsuj.onrender.com/",
-    figure: "FIG. 02 / RANK SIGNAL",
-    alt: "RankLens — an AI SEO agent that turns search visibility into a repeatable growth workflow. Open the live system.",
-  },
-  {
-    slug: "code-craft",
-    index: "03",
-    name: "Code Craft",
-    category: "TEXT-TO-WEBSITE BUILDER",
-    titleLabel: "text-to-website builder",
-    description: [
-      "A text-to-website builder that turns a plain prompt",
-      "into a working interface.",
-    ],
-    stack: "NEXT.JS  /  TYPESCRIPT  /  AI",
-    cta: "OPEN LIVE SYSTEM  ↗",
-    url: "https://code-craft-ankur.vercel.app/",
-    figure: "FIG. 03 / PROMPT → UI",
-    alt: "Code Craft — a text-to-website builder that turns a plain prompt into a working interface. Open the live system.",
   },
 ];
 
@@ -143,99 +142,114 @@ function matchField(theme) {
   ].join("");
 }
 
-function rankSignal(theme) {
-  const baseline = 228;
-  const bars = [
-    { x: 720, height: 28, opacity: 0.24 },
-    { x: 768, height: 44, opacity: 0.36 },
-    { x: 816, height: 64, opacity: 0.5 },
-    { x: 864, height: 88, opacity: 0.68 },
-    { x: 912, height: 112, opacity: 0.86 },
-    { x: 960, height: 136, opacity: 1 },
-  ];
-
-  const trendPoints = [
-    [714, 208],
-    [748, 197],
-    [790, 184],
-    [830, 164],
-    [872, 144],
-    [914, 126],
-    [958, 112],
-    [1010, 103],
-  ];
-
-  const lensX = 932;
-  const lensY = 146;
-  const lensR = 39;
-
-  return [
-    line(706, baseline, 1052, baseline, { stroke: theme.ink, "stroke-width": 1.2, opacity: 0.42 }),
-    ...bars.map((bar) =>
-      rect(bar.x, baseline - bar.height, 30, bar.height, {
-        rx: 4,
-        fill: theme.cobalt,
-        opacity: bar.opacity,
-      }),
-    ),
-    `<path d="${smoothPath(trendPoints, 0.18)}" fill="none" stroke="${theme.vermilion}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`,
-    `<path d="M 1005 94 L 1024 99 L 1013 115 Z" fill="${theme.vermilion}"/>`,
-    circle(lensX, lensY, lensR, { fill: theme.paperRaised, "fill-opacity": 0.86, stroke: theme.ink, "stroke-width": 2.2 }),
-    circle(lensX, lensY, lensR - 8, { fill: "none", stroke: theme.cobalt, "stroke-width": 1.2, opacity: 0.45 }),
-    line(lensX + 28, lensY + 28, lensX + 58, lensY + 58, { stroke: theme.ink, "stroke-width": 4.6, "stroke-linecap": "round" }),
-    `<path d="M ${lensX - 23} ${lensY + 8} L ${lensX - 11} ${lensY + 2} L ${lensX - 1} ${lensY - 10} L ${lensX + 11} ${lensY - 14} L ${lensX + 22} ${lensY - 24}" fill="none" stroke="${theme.cobalt}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
-    circle(lensX + 22, lensY - 24, 3.4, { fill: theme.vermilion }),
+function timelineMotif(theme) {
+  // Preview player card
+  const preview = [
+    rect(712, 110, 182, 90, { rx: 12, fill: theme.paper, stroke: theme.ink, "stroke-width": 1.8 }),
+    rect(722, 118, 162, 54, { rx: 6, fill: theme.paperRaised }),
+    circle(803, 145, 13, { fill: theme.cobalt }),
+    `<path d="M 799 138 L 799 152 L 810 145 Z" fill="${theme.paper}"/>`,
+    line(722, 186, 874, 186, { stroke: theme.ink, "stroke-width": 1.4, opacity: 0.22 }),
+    line(722, 186, 804, 186, { stroke: theme.cobalt, "stroke-width": 2.4, "stroke-linecap": "round" }),
+    circle(804, 186, 3.4, { fill: theme.vermilion }),
   ].join("");
+
+  // Agent prompt card
+  const agent = [
+    rect(910, 110, 154, 90, { rx: 12, fill: theme.paper, stroke: theme.ink, "stroke-width": 1.8 }),
+    circle(926, 126, 4, { fill: theme.vermilion }),
+    rect(938, 122, 60, 5, { rx: 2.5, fill: theme.ink, opacity: 0.5 }),
+    rect(924, 140, 112, 5, { rx: 2.5, fill: theme.ink, opacity: 0.32 }),
+    rect(924, 153, 82, 5, { rx: 2.5, fill: theme.ink, opacity: 0.22 }),
+    rect(920, 166, 134, 24, { rx: 8, fill: theme.paper, stroke: theme.cobalt, "stroke-width": 1.4 }),
+    sparkle(935, 178, 6, theme.cobalt),
+    rect(948, 175.5, 68, 5, { rx: 2.5, fill: theme.ink, opacity: 0.45 }),
+    circle(1040, 178, 8, { fill: theme.vermilion }),
+    `<path d="M 1037 174 L 1037 182 L 1044 178 Z" fill="${theme.paper}"/>`,
+  ].join("");
+
+  // Timeline ruler, clips and audio lane
+  const ticks = [];
+  for (let x = 712; x <= 1064; x += 44) {
+    ticks.push(line(x, 204, x, 208, { stroke: theme.ink, "stroke-width": 1.2, opacity: 0.35 }));
+  }
+  const waveform = [];
+  for (let index = 0; index < 34; index += 1) {
+    const x = 715 + index * 10.4;
+    const height = 3 + ((index * 7) % 9);
+    waveform.push(rect(x, 229 - height / 2, 2.4, height, { rx: 1.2, fill: theme.sand, opacity: 0.85 }));
+  }
+  const timeline = [
+    line(712, 208, 1064, 208, { stroke: theme.ink, "stroke-width": 1.2, opacity: 0.3 }),
+    ...ticks,
+    rect(712, 214, 70, 8, { rx: 3, fill: theme.cobalt, opacity: 0.92 }),
+    rect(788, 214, 58, 8, { rx: 3, fill: theme.vermilion, opacity: 0.88 }),
+    rect(852, 214, 90, 8, { rx: 3, fill: theme.cobalt, opacity: 0.42 }),
+    rect(948, 214, 44, 8, { rx: 3, fill: theme.ink, opacity: 0.22 }),
+    rect(998, 214, 66, 8, { rx: 3, fill: theme.sand, opacity: 0.9 }),
+    ...waveform,
+    line(846, 204, 846, 243, { stroke: theme.vermilion, "stroke-width": 2.2, "stroke-linecap": "round" }),
+    circle(846, 204, 4.2, { fill: theme.vermilion }),
+  ].join("");
+
+  return [preview, agent, timeline].join("");
 }
 
-function promptToInterface(theme) {
-  // Prompt input chip
-  const chip = [
-    rect(706, 121, 140, 68, { rx: 14, fill: theme.paper, stroke: theme.ink, "stroke-width": 1.7 }),
-    line(722, 145, 814, 145, { stroke: theme.ink, "stroke-width": 2.6, "stroke-linecap": "round" }),
-    line(722, 161, 784, 161, { stroke: theme.ink, "stroke-width": 2.6, "stroke-linecap": "round", opacity: 0.72 }),
-    rect(793, 151, 3, 17, { rx: 1.5, fill: theme.vermilion }),
-    text("PROMPT", 710, 110, 10.5, { style: "monoBold", fill: theme.muted, tracking: 1.1 }),
+function diffGateMotif(theme) {
+  const rows = [
+    { y: 144, width: 98, pill: { x: 856, w: 76, color: theme.vermilion } },
+    { y: 160, width: 136 },
+    { y: 176, width: 76, pill: { x: 828, w: 62, color: theme.cobalt } },
+    { y: 192, width: 112 },
+    { y: 208, width: 88, pill: { x: 840, w: 70, color: theme.vermilion } },
+  ];
+
+  const diffRows = rows.flatMap((row) => {
+    const items = [
+      line(720, row.y + 9, 730, row.y + 9, { stroke: theme.cobalt, "stroke-width": 2.2, "stroke-linecap": "round" }),
+      line(725, row.y + 4, 725, row.y + 14, { stroke: theme.cobalt, "stroke-width": 2.2, "stroke-linecap": "round" }),
+      rect(738, row.y + 6, row.width, 6, { rx: 3, fill: theme.ink, opacity: 0.32 }),
+    ];
+    if (row.pill) {
+      const { x, w, color } = row.pill;
+      items.push(
+        rect(x, row.y + 2, w, 15, { rx: 7.5, fill: theme.paperRaised, stroke: color, "stroke-width": 1.2 }),
+        circle(x + 10, row.y + 9.5, 2.6, { fill: color }),
+        rect(x + 18, row.y + 7, w - 30, 4.5, { rx: 2.25, fill: color, opacity: 0.85 }),
+      );
+    }
+    return items;
+  });
+
+  const diffWindow = [
+    rect(710, 110, 240, 120, { rx: 12, fill: theme.paper, stroke: theme.ink, "stroke-width": 1.8 }),
+    circle(726, 124, 2.8, { fill: theme.vermilion }),
+    circle(737, 124, 2.8, { fill: theme.sand }),
+    circle(748, 124, 2.8, { fill: theme.cobalt }),
+    line(710, 134, 950, 134, { stroke: theme.ink, "stroke-width": 1.2, opacity: 0.25 }),
+    ...diffRows,
   ].join("");
 
-  // Signal path from prompt to interface
-  const connector = [
-    line(852, 155, 888, 155, { stroke: theme.cobalt, "stroke-width": 1.8, "stroke-dasharray": "2 6", "stroke-linecap": "round" }),
-    circle(896, 155, 3.2, { fill: theme.cobalt }),
-    sparkle(872, 126, 5, theme.cobalt),
+  const gate = [
+    line(954, 170, 968, 170, { stroke: theme.cobalt, "stroke-width": 1.8, "stroke-dasharray": "2 5", "stroke-linecap": "round" }),
+    circle(964, 170, 3.2, { fill: theme.cobalt }),
+    rect(972, 110, 96, 120, { rx: 14, fill: theme.paper, stroke: theme.ink, "stroke-width": 1.8 }),
+    circle(1020, 151, 21, { fill: theme.cobalt, opacity: 0.14 }),
+    circle(1020, 151, 21, { fill: "none", stroke: theme.cobalt, "stroke-width": 1.8 }),
+    `<path d="M 1010 151 L 1017 158 L 1031 142" fill="none" stroke="${theme.cobalt}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    line(988, 180, 1052, 180, { stroke: theme.line, "stroke-width": 1 }),
+    rect(988, 190, 64, 6, { rx: 3, fill: theme.ink, opacity: 0.36 }),
+    rect(998, 203, 44, 6, { rx: 3, fill: theme.ink, opacity: 0.22 }),
+    circle(1020, 216, 3, { fill: theme.vermilion }),
   ].join("");
 
-  // Wireframe browser window
-  const windowMarkup = [
-    rect(902, 92, 144, 120, { rx: 12, fill: theme.paper, stroke: theme.ink, "stroke-width": 1.8 }),
-    line(902, 114, 1046, 114, { stroke: theme.ink, "stroke-width": 1.3, opacity: 0.45 }),
-    circle(916, 103, 2.6, { fill: theme.vermilion }),
-    circle(926, 103, 2.6, { fill: theme.sand }),
-    circle(936, 103, 2.6, { fill: theme.cobalt }),
-    rect(914, 124, 120, 34, { rx: 5, fill: theme.cobalt }),
-    rect(924, 135, 54, 3, { rx: 1.5, fill: theme.paper, opacity: 0.92 }),
-    rect(924, 143, 34, 3, { rx: 1.5, fill: theme.paper, opacity: 0.62 }),
-    circle(1020, 138, 5, { fill: theme.vermilion }),
-    rect(914, 168, 35, 14, { rx: 3, fill: theme.ink, opacity: 0.2 }),
-    rect(957, 168, 35, 14, { rx: 3, fill: theme.ink, opacity: 0.2 }),
-    rect(1000, 168, 34, 14, { rx: 3, fill: theme.ink, opacity: 0.2 }),
-    rect(914, 192, 84, 3, { rx: 1.5, fill: theme.ink, opacity: 0.32 }),
-    rect(914, 200, 56, 3, { rx: 1.5, fill: theme.ink, opacity: 0.2 }),
-  ].join("");
-
-  return [
-    chip,
-    connector,
-    `<g transform="rotate(-3 974 152)">${windowMarkup}</g>`,
-    sparkle(1048, 96, 7, theme.vermilion),
-    sparkle(900, 214, 4, theme.vermilion),
-  ].join("");
+  return [diffWindow, gate].join("");
 }
 
 const MOTIFS = {
+  framekit: timelineMotif,
+  "commit-sniffer": diffGateMotif,
   mindmyjob: matchField,
-  ranklens: rankSignal,
-  "code-craft": promptToInterface,
 };
 
 function renderProject(project, themeName) {
