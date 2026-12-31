@@ -14,18 +14,18 @@ test("hero and project artwork ship as self-contained desktop and mobile SVGs", 
     "hero-light.svg",
     "hero-mobile-dark.svg",
     "hero-mobile-light.svg",
-    "project-code-craft-dark.svg",
-    "project-code-craft-light.svg",
-    "project-code-craft-mobile-dark.svg",
-    "project-code-craft-mobile-light.svg",
+    "project-commit-sniffer-dark.svg",
+    "project-commit-sniffer-light.svg",
+    "project-commit-sniffer-mobile-dark.svg",
+    "project-commit-sniffer-mobile-light.svg",
+    "project-framekit-dark.svg",
+    "project-framekit-light.svg",
+    "project-framekit-mobile-dark.svg",
+    "project-framekit-mobile-light.svg",
     "project-mindmyjob-dark.svg",
     "project-mindmyjob-light.svg",
     "project-mindmyjob-mobile-dark.svg",
     "project-mindmyjob-mobile-light.svg",
-    "project-ranklens-dark.svg",
-    "project-ranklens-light.svg",
-    "project-ranklens-mobile-dark.svg",
-    "project-ranklens-mobile-light.svg",
     "record-experience-dark.svg",
     "record-experience-light.svg",
     "record-experience-mobile-dark.svg",
@@ -44,7 +44,7 @@ test("hero and project artwork ship as self-contained desktop and mobile SVGs", 
     assertSelfContainedSvg(name, content);
     assert.match(
       content,
-      /@media \(prefers-reduced-motion: reduce\)|viewBox="0 0 720 (632|662|860|1240|1400)"|viewBox="0 0 1120 (318|496|556|748|1030)"/,
+      /@media \(prefers-reduced-motion: reduce\)|viewBox="0 0 720 (632|662|860|1240|1322|1400)"|viewBox="0 0 1120 (318|496|556|748|1030)"/,
     );
     assert.doesNotMatch(content, /opacity:\s*0[;}\s]/, "content must never depend on animation to become visible");
     assert.ok(content.length < 500_000, `${name} should stay lightweight`);
@@ -69,7 +69,7 @@ test("hero and project artwork ship as self-contained desktop and mobile SVGs", 
   assert.match(heroMobileDark, /#0D0F13/);
   assert.match(heroMobileLight, /#2547FF/);
 
-  for (const slug of ["mindmyjob", "ranklens", "code-craft"]) {
+  for (const slug of ["framekit", "commit-sniffer", "mindmyjob"]) {
     for (const variant of ["", "-mobile"]) {
       const light = files[`project-${slug}${variant}-light.svg`];
       const dark = files[`project-${slug}${variant}-dark.svg`];
@@ -81,8 +81,10 @@ test("hero and project artwork ship as self-contained desktop and mobile SVGs", 
     }
   }
 
-  assert.match(files["project-code-craft-light.svg"], /Code Craft — text-to-website builder/);
-  assert.match(files["project-code-craft-light.svg"], /turns a plain prompt into a working interface/);
+  assert.match(files["project-framekit-light.svg"], /FrameKit — agentic video studio by Ankur Sarkar/);
+  assert.match(files["project-framekit-light.svg"], /A local-first desktop studio where coding agents edit, preview and export videos end to end/);
+  assert.match(files["project-commit-sniffer-light.svg"], /Commit Sniffer — pre-commit policy gate by Ankur Sarkar/);
+  assert.match(files["project-commit-sniffer-light.svg"], /A deterministic pre-commit gate that catches secrets, unsafe code and supply-chain risks/);
   assert.match(files["project-mindmyjob-light.svg"], /MindMyJob — AI job search platform by Ankur Sarkar/);
   assert.match(files["project-mindmyjob-light.svg"], /An AI job-hunting platform that turns an exhausting search into a focused pipeline/);
 });
